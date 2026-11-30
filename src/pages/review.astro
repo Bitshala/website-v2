@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import About from "../components/review/About.astro";
 import HowToPerticipate from "../components/review/HowToPerticipate.astro";
 import Calender from "../components/common/Calender.astro";
-import MeetYourTAs from "../components/cohortPages/common/MeetYourTAs.astro";
 import MeetYourHosts from "../components/review/MeetYourHosts.astro";
 
 const headerProps = {
@@ -17,6 +16,7 @@ const img = "/review/hero.webp";
   title="Pr Review Club"
   headerProps={headerProps}
   isVisible={isVisible}
+  heroImage={img}
 >
   <div class="mx-auto mt-24 w-full max-w-[1360px] px-4 md:px-8 lg:mt-32">
     <div
