@@ -8,9 +8,16 @@ on:
   # Using a different branch name? Replace `main` with your branch’s name
   push:
     branches: [main]
+  # Daily rebuild so build-time API data (fellowships, cohorts, events) stays fresh.
+  schedule:
+    - cron: "30 2 * * *"
   # Also triggered by the "Update X feed" workflow when the feed changes.
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 # Allow this job to clone the repo and create a page deployment
 permissions:

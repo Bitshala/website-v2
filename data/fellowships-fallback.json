@@ -1,0 +1,510 @@
+{
+  "fetchedAt": "2026-11-30T06:28:55.313Z",
+  "totalRecords": 56,
+  "records": [
+    {
+      "id": "24f0770f-9077-409a-a79f-712129a8a22c",
+      "displayName": "Tushar",
+      "githubProfileUrl": "https://github.com/Vayras",
+      "projectName": "bitcoin-vision",
+      "projectGithubLink": "https://github.com/penlock-io/bitcoin-vision",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "235066ed-9fbc-4c77-a2e8-aee451f5e26b",
+      "displayName": "SK",
+      "githubProfileUrl": "https://github.com/SIDDHANTCOOKIE",
+      "projectName": "Formstr-sheets",
+      "projectGithubLink": "https://github.com/formstr-hq/sheets",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "032685a5-c8d2-4116-947d-e4cbff888f44",
+      "displayName": "Ayush Bansal",
+      "githubProfileUrl": "https://github.com/bansalayush247",
+      "projectName": "Fedimint Observer",
+      "projectGithubLink": "https://github.com/fedimint/fedimint-observer",
+      "type": "DEVELOPER",
+      "kind": "STARTER_GRANT"
+    },
+    {
+      "id": "564cdf52-8005-4df4-bc05-6e1cc48a7938",
+      "displayName": "YouKnowMe",
+      "githubProfileUrl": "https://github.com/wolgwang1729",
+      "projectName": "SeedSigner ESP32 Secure Bootloader",
+      "projectGithubLink": "https://github.com/wolgwang1729/seedsigner-esp32-bootloader",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "bada656b-5e2b-44dc-9ca6-c7e1051008ac",
+      "displayName": "Chaitanya Keyal",
+      "githubProfileUrl": "https://github.com/Chaitanya-Keyal",
+      "projectName": "SeedSigner",
+      "projectGithubLink": "https://github.com/SeedSigner",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "f2e49970-8d23-4673-bf45-a4f66e41771c",
+      "displayName": "Prabal Patra",
+      "githubProfileUrl": "https://github.com/alienx5499",
+      "projectName": "Stable Channels",
+      "projectGithubLink": "https://github.com/toneloc/stable-channels/",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "a5c7b002-0ebe-4ad7-9536-1ee0d13f1182",
+      "displayName": "Digvijay Chand Yaduka",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "13402366-0d9f-4899-bf10-d273b6a467a8",
+      "displayName": "chaitika",
+      "githubProfileUrl": null,
+      "projectName": "Shroud",
+      "projectGithubLink": "https://github.com/CypherCommons/shroud",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "fcc0c12d-48ee-4b6d-9fae-e9672e3f3e9a",
+      "displayName": "Raunak Kumar",
+      "githubProfileUrl": null,
+      "projectName": "P2PoolV2",
+      "projectGithubLink": "https://github.com/p2poolv2",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "a8a1918b-81e8-46bd-becc-02528ae9ad4e",
+      "displayName": "President Valentine",
+      "githubProfileUrl": "https://github.com/aphrodoe",
+      "projectName": "SeedSigner",
+      "projectGithubLink": "https://github.com/SeedSigner/seedsigner",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "f8c4a2cb-b976-43e4-ac2f-dd80a90959bb",
+      "displayName": "Bala",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "e5561b1d-06a9-480a-983b-bcf3feed5168",
+      "displayName": "Bala",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "a64d47bb-19c4-4eb6-8ea4-995b1f3f9fff",
+      "displayName": "Khushvendra Singh",
+      "githubProfileUrl": "https://github.com/1amKhush",
+      "projectName": "ContextVM",
+      "projectGithubLink": "https://github.com/contextvm",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "4b0db02e-610a-4392-9afd-4fc261361b5f",
+      "displayName": "Om Swami",
+      "githubProfileUrl": "https://github.com/MrImmortal09",
+      "projectName": "Fedimint",
+      "projectGithubLink": "https://github.com/fedimint/fedimint-sdk",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "2bc2d55d-36b6-4f8f-8b3c-e946cd19bde7",
+      "displayName": "Bala",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "af36ed3d-5864-4b55-ac06-eb56c6cf396e",
+      "displayName": "Anmol Sharma",
+      "githubProfileUrl": "https://github.com/theanmolsharma",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "d74d6335-0f4b-44eb-997b-3168f4f02d11",
+      "displayName": "Anmol Sharma",
+      "githubProfileUrl": "https://github.com/theanmolsharma",
+      "projectName": "Shroud",
+      "projectGithubLink": "https://github.com/CypherCommons/shroud/tree/master",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "3a21ee1b-f27e-4271-93e3-30eb7f8ed675",
+      "displayName": "Amol",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "3a83039b-d08c-4ea4-a435-f0193fd0cf22",
+      "displayName": "Shivam",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "9e684fb5-9ec3-4eae-91f7-ac3fda0ffc21",
+      "displayName": "Digant",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "b58cb582-add6-4138-b827-f81dae8cda55",
+      "displayName": "Beulah Evanjalin",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "fe8213a0-d3f3-4fed-a2f7-a2a05b9c0b7a",
+      "displayName": "BTC Noob",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "a4ac7429-de50-4b73-a353-c43148385773",
+      "displayName": "Alok",
+      "githubProfileUrl": "https://github.com/kalashalok",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "16c79868-0da8-481f-b0aa-653c27794f96",
+      "displayName": "Sagar",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "65cae10e-8501-4d22-9ed9-6dd084d93fbd",
+      "displayName": "codingp110",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "25203c20-03a3-40dd-8274-8c01949aba63",
+      "displayName": "Mu’aawiyah Tucker",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "937a45e2-f5e9-4680-a347-19298bcd95a7",
+      "displayName": "thevikas",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "57a597a8-2b46-4311-bf5c-26304c7ecd65",
+      "displayName": "tanveer",
+      "githubProfileUrl": "https://github.com/notTanveer",
+      "projectName": "Krux, SeedSigner, Embit",
+      "projectGithubLink": "https://github.com/selfcustody/krux",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "d627ad75-ff8b-4055-ba86-ae336d2395d1",
+      "displayName": "Ajay",
+      "githubProfileUrl": "https://github.com/ajaysehwal",
+      "projectName": "Zeus Lightning Wallet",
+      "projectGithubLink": "https://github.com/ZeusLN/zeus",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "dbcc54ec-72c6-4356-9713-c5ba2f4557f6",
+      "displayName": "Manas Ranjan Dash",
+      "githubProfileUrl": "https://github.com/itsmanasdash",
+      "projectName": "Nostr-Storage-Orchestrator",
+      "projectGithubLink": "https://github.com/formstr-hq/nostr-storage-orchestrator",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "f672bbc4-0c1c-43fe-95a0-4b98195d94a6",
+      "displayName": "iamthesvn",
+      "githubProfileUrl": "https://github.com/iamthesvn",
+      "projectName": "ngx-l402",
+      "projectGithubLink": "https://github.com/ngx-l402/ngx-l402",
+      "type": "DEVELOPER",
+      "kind": "STARTER_GRANT"
+    },
+    {
+      "id": "1c400ef3-da9e-49b9-b871-78ad286a7240",
+      "displayName": "Laxita Bijarnia",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "696f4343-c896-4b22-bc49-624d2d04b78b",
+      "displayName": "Yash Gandhi",
+      "githubProfileUrl": "https://github.com/gandhiyaash",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "f42aa6ed-7378-4651-97cb-35a632852f2f",
+      "displayName": "regular_everyday_normal_mfer",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "253891f1-76ef-45bd-a75d-025fbd761960",
+      "displayName": "Rishit Modi",
+      "githubProfileUrl": "https://github.com/EliteCoder18",
+      "projectName": "rust-esplora-client (Bitcoin Development Kit)",
+      "projectGithubLink": "https://github.com/bitcoindevkit/rust-esplora-client",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "fd1ab9ec-68d5-483b-8a59-89e8378bba86",
+      "displayName": "Yshok",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "802d523b-bb4b-42a3-bacb-6c1bfc4c5ac2",
+      "displayName": "Om Swami",
+      "githubProfileUrl": "https://github.com/MrImmortal09",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "7fd82ca5-cd29-42d8-af61-6029b4a6c486",
+      "displayName": "iamthesvn",
+      "githubProfileUrl": "https://github.com/iamthesvn",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "423350d1-d82b-4a60-b215-426ab3351057",
+      "displayName": "Gautam",
+      "githubProfileUrl": "https://github.com/GautamBytes",
+      "projectName": "Shopstr Marketplace",
+      "projectGithubLink": "https://github.com/shopstr-eng",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "947728d4-872a-441d-934b-b720fe6febc4",
+      "displayName": "Rajendra Singh",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "f39bb067-f7b2-4c5d-8b87-6b0d2aeb3c98",
+      "displayName": "Sarthak Arora",
+      "githubProfileUrl": "https://github.com/0xEgao",
+      "projectName": "Coinswap",
+      "projectGithubLink": "https://github.com/citadel-tech/coinswap",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "37e43cef-fa08-4a31-a2e4-f87d7ffbf793",
+      "displayName": "GKills",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "d9133a5c-dccc-41ff-b78b-ac14d3a89f6b",
+      "displayName": "Harsh Dev Pathak",
+      "githubProfileUrl": "https://github.com/Harshdev098",
+      "projectName": "Fedimint",
+      "projectGithubLink": "https://github.com/fedimint/fedimint",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "b2a019f8-c40e-414f-97ad-72b75d53b672",
+      "displayName": "Ritik",
+      "githubProfileUrl": "https://github.com/rits1272",
+      "projectName": "ngx_l402",
+      "projectGithubLink": "https://github.com/ngx-l402/ngx-l402",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "92883e6b-b248-4d93-90a5-2b0e01132434",
+      "displayName": "Jagan Mohan",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "864fbb66-bd94-4355-b2d2-99b86925abb4",
+      "displayName": "Priya rani",
+      "githubProfileUrl": null,
+      "projectName": "Bitshala Learn: Self-Paced Learning for Bitcoin Education",
+      "projectGithubLink": "https://github.com/bitshala",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "90d75b87-b214-41cc-8493-5deeae675997",
+      "displayName": "Abhay Pandey",
+      "githubProfileUrl": "https://github.com/Ferryx349",
+      "projectName": "Nostream - A Nostr Relay written in TypeScript",
+      "projectGithubLink": "https://github.com/cameri/nostream",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "e313c34e-2630-4635-9367-a13ed6fe922a",
+      "displayName": "Yasbir Singh",
+      "githubProfileUrl": "https://github.com",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "bb51cf03-4ebc-4b7c-89d9-dfa386670aa6",
+      "displayName": "Anubha",
+      "githubProfileUrl": "https://github.com/jainanubha",
+      "projectName": "Post-Quantum Bitcoin Readiness Handbook",
+      "projectGithubLink": "https://github.com/jainanubha/Post-Quantum-Bitcoin-Readiness-Handbook",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "e7aafed1-785a-4da9-8e75-c76bb8464f02",
+      "displayName": "Om Swami",
+      "githubProfileUrl": "https://github.com/MrImmortal09",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "460c36b0-2b35-417b-994a-85ff5f9f6973",
+      "displayName": "Priyanshu Bharti",
+      "githubProfileUrl": "https://github.com/Priyanshubhartistm",
+      "projectName": "Nostream",
+      "projectGithubLink": "https://github.com/cameri/nostream",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "541f66f9-56ce-410d-a2dd-7010f35e17f0",
+      "displayName": "Kartikeya Sharma",
+      "githubProfileUrl": "https://github.com/sha256rma",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "969115ee-26af-4d2b-9f9c-88d326899e24",
+      "displayName": "Sarthak Arora",
+      "githubProfileUrl": "https://github.com/0xEgao",
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "67bffc32-237f-4184-9483-5fc3869824f6",
+      "displayName": "pacman",
+      "githubProfileUrl": "https://github.com/Godzilla-oss",
+      "projectName": "CoinSwap",
+      "projectGithubLink": "https://github.com/citadel-tech/coinswap",
+      "type": "DEVELOPER",
+      "kind": "STARTER_GRANT"
+    },
+    {
+      "id": "c51c3a9b-c581-494a-b56a-7815e38d1460",
+      "displayName": "Satori",
+      "githubProfileUrl": null,
+      "projectName": null,
+      "projectGithubLink": null,
+      "type": "EDUCATOR",
+      "kind": "FELLOWSHIP"
+    },
+    {
+      "id": "b6203954-9178-445a-a16e-280edf7c914a",
+      "displayName": "Shubham Kumar",
+      "githubProfileUrl": null,
+      "projectName": "ZEUS",
+      "projectGithubLink": "https://github.com/ZeusLN/zeus",
+      "type": "DEVELOPER",
+      "kind": "FELLOWSHIP"
+    }
+  ]
+}
