@@ -6,8 +6,8 @@ const list = [
       "https://github.com/Bitshala-Incubator/silent-pay",
     discord: "https://discord.gg/yHkd8bKRDU",
     name: "Silent-Payment Library",
-    desc: "A Typescript wallet library implementing all the silent-payment primitives.",
-    skills: ["Typescript"],
+    desc: "A TypeScript wallet library implementing all the silent-payment primitives.",
+    skills: ["TypeScript"],
   },
   {
     logo: "/apprenticeship/bitlogo.webp",
@@ -15,34 +15,25 @@ const list = [
       "https://github.com/Bitshala-Incubator/silent-pay-indexer",
     discord: "https://discord.gg/yHkd8bKRDU",
     name: "Silent Payment Indexer",
-    desc: "A Typescript project to build various mechanisms of fetching the SP indexes.",
-    skills: ["Typescript"],
+    desc: "A TypeScript project to build various mechanisms of fetching the SP indexes.",
+    skills: ["TypeScript"],
   },
   {
     logo: "/apprenticeship/bitlogo.webp",
     github:
       "https://github.com/Bitshala-Incubator/rust-coinselect",
     discord: "https://discord.gg/6AMHcGdDga",
-    name: "Coinseletion",
-    desc: "A rust library bringing the Bitcoin Core's coinselection algorithms to the wallet development world.A crucial missing piece of Bitcoin wallet infrastructure.",
+    name: "Coinselection",
+    desc: "A Rust library bringing Bitcoin Core's coinselection algorithms to the wallet development world. A crucial missing piece of Bitcoin wallet infrastructure.",
     skills: ["Rust"],
   },
-  // {
-  //   logo: "/apprenticeship/bitlogo.webp",
-  //   github:
-  //     "https://github.com/Bitshala/BitcoinCore-PR-Review-Club",
-  //   discord: "https://discord.gg/bDzA7Ae32m",
-  //   name: "Bitcoin Core Review",
-  //   desc: "An ongoing Review Club to get all the aspiring core devs get startedin the dense jungle of Bitcoin Core.",
-  //   skills: ["C++", "Python"],
-  // },
   {
     logo: "/apprenticeship/yinyang.webp",
     github:
       "https://github.com/utxo-teleport/teleport-transactions",
     discord: "https://discord.gg/ZfVxdYRPkt",
     name: "Coinswap",
-    desc: "Functioning, minimal-viable binaries and libraries to perform a trustless, p2p Maxwell-Belcher Coinswap Protocol",
+    desc: "Functioning, minimal-viable binaries and libraries to perform a trustless, p2p Maxwell-Belcher Coinswap Protocol.",
     skills: ["Rust"],
   },
   {
@@ -50,7 +41,7 @@ const list = [
     github: "https://github.com/bitcoin/bitcoin",
     discord: "https://discord.gg/bDzA7Ae32m",
     name: "Bitcoin Core",
-    desc: "The reference implementation of the bitcoin protocol",
+    desc: "The reference implementation of the Bitcoin protocol.",
     skills: ["C++"],
   },
   {
@@ -58,42 +49,42 @@ const list = [
     github:
       "https://github.com/lightningdevkit/rust-lightning",
     name: "Lightning Development Kit",
-    desc: "A complete lightning implementation packaged as an SDK",
+    desc: "A complete Lightning implementation packaged as an SDK.",
     skills: ["Rust"],
   },
   {
     logo: "/apprenticeship/lnd.png",
     github: "https://github.com/lightningnetwork/lnd",
     name: "Lightning Network Daemon",
-    desc: "A Golang implementation and the most widely run full node on the lightning network",
+    desc: "A Golang implementation and the most widely run full node on the Lightning Network.",
     skills: ["Go"],
   },
   {
     logo: "/apprenticeship/core-lightning.png",
     github: "https://github.com/ElementsProject/lightning",
     name: "Core Lightning",
-    desc: "A lightweight, highly customizable and standard compliant implementation of the lightning protocol written in C",
+    desc: "A lightweight, highly customizable and standard compliant implementation of the Lightning protocol written in C.",
     skills: ["C"],
   },
   {
     logo: "/apprenticeship/eclair.png",
     github: "https://github.com/ACINQ/eclair",
     name: "Eclair",
-    desc: "A scala implementation of the lightning network, focusing on the mobile use case",
+    desc: "A Scala implementation of the Lightning Network, focusing on the mobile use case.",
     skills: ["Scala"],
   },
   {
     logo: "/apprenticeship/bdk.png",
     github: "https://github.com/bitcoindevkit/bdk",
     name: "Bitcoin Development Kit",
-    desc: "Seamlessly build cross platform wallets",
+    desc: "Seamlessly build cross-platform wallets.",
     skills: ["Rust"],
   },
   {
     logo: "/apprenticeship/secp256k1.png",
     github: "https://github.com/bitcoin-core/secp256k1",
     name: "Libsecp256k1",
-    desc: "Optimized C library for elliptic curve operations on secp256k1",
+    desc: "Optimized C library for elliptic curve operations on secp256k1.",
     skills: ["C"],
   },
   {
@@ -101,146 +92,178 @@ const list = [
     github:
       "https://github.com/lightning-signer/validating-lightning-signer",
     name: "Validating Lightning Signer",
-    desc: "Improve your lightning node security by protecting your keys separately",
+    desc: "Improve your Lightning node security by protecting your keys separately.",
     skills: ["Rust"],
   },
   {
     logo: "/apprenticeship/btc-pay.png",
     github: "https://github.com/btcpayserver/btcpayserver",
-    name: "BTCPayserver",
-    desc: "Free, open-source and self-hosted, bitcoin payment processor",
+    name: "BTCPay Server",
+    desc: "Free, open-source and self-hosted Bitcoin payment processor.",
     skills: ["C#"],
   },
   {
     logo: "/apprenticeship/fedimint.png",
     github: "https://github.com/fedimint/fedimint",
     name: "Fedimint",
-    desc: "A modular protocol to custody and transact bitcoin in a community context",
+    desc: "A modular protocol to custody and transact bitcoin in a community context.",
     skills: ["Rust"],
   },
   {
     logo: "/apprenticeship/stratum.png",
     github: "https://github.com/stratum-mining/stratum",
     name: "Stratum V2",
-    desc: "The next generation protocol for pooled mining",
+    desc: "The next generation protocol for pooled mining.",
     skills: ["Rust"],
   },
   {
     logo: "/apprenticeship/rust-btc.png",
     github: "https://github.com/rust-bitcoin/rust-bitcoin",
     name: "Rust Bitcoin Library",
-    desc: "A series of projects to implement various bitcoin protocols in Rust",
+    desc: "A series of projects to implement various Bitcoin protocols in Rust.",
     skills: ["Rust"],
   },
 ];
 ---
 
-<div class="lg:p-8">
-  <h1
-    class="mt-20 font-header text-2xl font-bold md:text-3xl lg:mt-32 lg:text-5xl"
-    id="about_us"
+<section
+  aria-labelledby="projects"
+  class="border-t border-black/10 py-16 lg:py-24"
+>
+  <div class="mb-8 flex flex-col gap-3">
+    <h2
+      class="m-0 scroll-mt-24 font-header text-3xl font-bold leading-tight text-[#000] lg:text-[42px]"
+      id="projects"
+    >
+      Explore Dev Projects
+    </h2>
+
+    <p
+      class="m-0 max-w-[65ch] text-base leading-relaxed text-black/80 lg:text-lg"
+    >
+      Are you ready to build? Here are some of the projects
+      where Bitshala Fellows have contributed before and
+      where new contributors are always welcome.
+    </p>
+  </div>
+
+  <div
+    class="overflow-hidden rounded-2xl border border-black/15 bg-white"
   >
-    Explore Dev Projects
-  </h1>
-
-  <p class="mb-16 mt-10 text-base md:text-lg lg:text-2xl">
-    Are you ready to build? Here are some of the projects
-    where Bitshala Fellows have contributed before and where
-    new contributors are always welcome.
-  </p>
-
-  <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
-    {
-      list.map((item) => (
-        <div class="flex h-full flex-col rounded-3xl border-[1px] border-[#e0e0e0] bg-peach">
-          <div class="flex h-full flex-col p-6">
-            {/* Logo and links in same line */}
-            <div class="mb-6 flex items-center justify-between">
-              <img
-                loading="lazy"
-                srcset={item.logo}
-                class="h-10 rounded-full object-cover"
-              />
-              <div class="flex gap-2">
-                <a
-                  href={item.github}
-                  target="_blank"
-                  class="group"
-                >
-                  <img
-                    src="/apprenticeship/github.png"
-                    class="h-8 rounded bg-peach p-1 group-hover:bg-white"
-                  />
-                </a>
-                {item.discord && (
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[720px] border-collapse text-left">
+        <thead>
+          <tr class="bg-black font-header text-xs uppercase tracking-wider text-white">
+            <th scope="col" class="px-5 py-3.5 font-semibold">
+              Project
+            </th>
+            <th scope="col" class="px-5 py-3.5 font-semibold">
+              Description
+            </th>
+            <th scope="col" class="px-5 py-3.5 font-semibold">
+              Language
+            </th>
+            <th
+              scope="col"
+              class="w-[120px] whitespace-nowrap px-5 py-3.5 text-right font-semibold"
+            >
+              Links
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-black/10 text-sm md:text-[15px]">
+          {
+            list.map((item) => (
+              <tr class="transition-colors hover:bg-peach/65">
+                <td class="whitespace-nowrap px-5 py-3.5">
                   <a
-                    href={item.discord}
+                    href={item.github}
                     target="_blank"
-                    class="group"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 font-header text-base font-bold text-[#000] transition-colors hover:text-orange"
                   >
                     <img
-                      src="/apprenticeship/discord.png"
-                      class="h-8 rounded bg-peach p-1 group-hover:bg-white"
+                      loading="lazy"
+                      decoding="async"
+                      src={item.logo}
+                      alt=""
+                      width="32"
+                      height="32"
+                      class="h-8 w-8 shrink-0 rounded-full object-contain"
                     />
+                    <span>{item.name}</span>
                   </a>
-                )}
-              </div>
-            </div>
+                </td>
+                <td class="px-5 py-3.5 leading-relaxed text-black/85">
+                  {item.desc}
+                </td>
+                <td class="whitespace-nowrap px-5 py-3.5">
+                  <div class="flex flex-wrap gap-1.5">
+                    {item.skills.map((skill) => (
+                      <span class="rounded-full bg-darkPeach px-3 py-1 text-xs font-semibold text-[#000]">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </td>
+                <td class="w-[120px] whitespace-nowrap px-5 py-3.5">
+                  <div class="flex items-center justify-end gap-2">
+                    <a
+                      href={item.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.name} GitHub`}
+                      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-peach transition-colors hover:bg-darkPeach"
+                    >
+                      <img
+                        src="/apprenticeship/github.png"
+                        alt=""
+                        width="20"
+                        height="20"
+                        class="h-5 w-5 shrink-0 object-contain"
+                      />
+                    </a>
+                    {item.discord && (
+                      <a
+                        href={item.discord}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${item.name} Discord`}
+                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-peach transition-colors hover:bg-darkPeach"
+                      >
+                        <img
+                          src="/apprenticeship/discord.png"
+                          alt=""
+                          width="20"
+                          height="20"
+                          class="h-5 w-5 shrink-0 object-contain"
+                        />
+                      </a>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
 
-            {/* Project name */}
-            <div class="mb-4 font-header text-xl font-medium lg:text-2xl">
-              {item.name}
-            </div>
-
-            {/* Description - flex-grow to push language tags to bottom */}
-            <div class="mb-6 flex-grow text-sm font-normal lg:text-base">
-              {item.desc}
-            </div>
-
-            {/* Language tags - at bottom */}
-            <div class="mt-auto flex flex-wrap items-center gap-2">
-              <p class="text-sm font-semibold">Language:</p>
-              {item.skills.map((skill) => (
-                <span class="rounded-lg bg-[#ffdec7] px-3 py-1 text-sm font-medium">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      ))
-    }
     <div
-      class="flex w-full flex-col rounded-3xl border-2 border-orange px-5"
+      class="flex flex-wrap items-center justify-between gap-4 border-t-2 border-orange bg-peach px-5 py-4"
     >
-      <div
-        class="flex w-full items-center justify-between self-center"
+      <p
+        class="m-0 font-header text-base font-bold text-[#000] md:text-lg"
       >
-        <div
-          class="mt-8 font-header text-lg font-medium lg:text-3xl"
-        >
-          Have a entirely different project you’d like to
-          contribute to?
-        </div>
-      </div>
-      <div class="flex w-full flex-col font-medium">
-        <!-- <a
-          href="https://bitcoindevs.xyz/good-first-issues"
-          target="_blank"
-        >
-          <div
-            class="my-5 text-base font-thin text-orange hover:underline lg:text-lg"
-          >
-            Choose any other project from this list →
-          </div>
-        </a> -->
-        <a
-          href="#apply"
-          class="my-6 mb-8 text-xl text-orange hover:underline"
-        >
-          Tell us about the project you're interested in →
-        </a>
-      </div>
+        Have an entirely different project you’d like to
+        contribute to?
+      </p>
+      <a
+        href="#apply"
+        class="font-header text-base font-bold text-orange hover:underline"
+      >
+        Tell us about the project you're interested in →
+      </a>
     </div>
   </div>
-</div>
+</section>

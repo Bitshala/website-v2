@@ -1,0 +1,401 @@
+---
+// "Our fellows" directory for the fellowship page.
+// Developers and Educators are fetched at build time from the Bitshala API
+// with retry, timeout, avatar redirect resolution, and a fallback snapshot;
+// Designers and Alumni are curated in src/lib/fellowships.ts.
+import {
+  getFellowGroups,
+  getInitial,
+} from "../../lib/fellowships";
+
+const groups = await getFellowGroups();
+---
+
+<section
+  aria-labelledby="fellows"
+  class="border-t border-black/10 py-16 lg:py-24"
+  data-fellows
+>
+  <div class="flex flex-col gap-7">
+    <div class="flex flex-col gap-3">
+      <h2
+        id="fellows"
+        class="m-0 scroll-mt-24 font-header text-3xl font-bold leading-tight text-[#000] lg:text-[42px]"
+      >
+        Our fellows
+      </h2>
+      <p
+        class="m-0 max-w-[65ch] text-base leading-relaxed text-black/80 lg:text-lg"
+      >
+        Some started as students. Some as indie devs. Some
+        as curious believers. Now they’re core builders from
+        India.
+      </p>
+    </div>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-4"
+    >
+      <div
+        role="tablist"
+        aria-label="Fellow groups"
+        class="flex flex-wrap gap-2"
+      >
+        {
+          groups.map((g, i) => (
+            <button
+              id={`tab-${g.id}`}
+              type="button"
+              role="tab"
+              data-group-button={g.id}
+              aria-controls={`fellows-${g.id}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+              class="min-h-[42px] cursor-pointer rounded-full border border-black/15 bg-white px-4 py-2 font-header text-[15px] font-semibold text-black/80 transition-colors hover:border-black/40 aria-selected:border-black aria-selected:bg-black aria-selected:text-white"
+            >
+              {g.title}
+              <span class="ml-1.5 text-sm opacity-65">
+                {g.people.length}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="w-full sm:w-64">
+        <label for="fellows-search" class="sr-only">
+          Filter fellows by name or project
+        </label>
+        <input
+          id="fellows-search"
+          type="search"
+          data-fellows-search
+          placeholder="Filter by name or project…"
+          class="w-full rounded-full border border-black/15 bg-white px-4 py-2 text-sm text-[#000] placeholder:text-black/45 focus:border-orange focus:outline-none"
+        />
+      </div>
+    </div>
+
+    {
+      groups.map((g, i) => (
+        <ul
+          id={`fellows-${g.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${g.id}`}
+          data-group-panel={g.id}
+          hidden={i !== 0}
+          class="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3 [&[hidden]]:hidden"
+        >
+          {g.people.map((p) => {
+            const searchText = [
+              p.name,
+              p.githubUser ?? "",
+              ...p.projects.map((proj) => proj.name),
+              p.desc ?? "",
+            ]
+              .join(" ")
+              .toLowerCase();
+            const linkedProjects = p.projects.filter(
+              (proj): proj is { name: string; href: string } =>
+                Boolean(proj.href),
+            );
+            const hasLinks =
+              linkedProjects.length > 0 ||
+              Boolean(p.github) ||
+              Boolean(p.profileUrl && p.profileLabel);
+            const subtitle =
+              p.projects.length > 0
+                ? p.projects
+                    .map((proj) => proj.name)
+                    .join(", ")
+                : p.desc;
+            return (
+              <li
+                data-fellow-card
+                data-search={searchText}
+                class="flex flex-col justify-between gap-4 rounded-2xl border border-black/10 bg-peach/65 p-5 transition-colors hover:border-orange/60 hover:bg-peach [&[hidden]]:hidden"
+              >
+                <div class="flex items-start gap-3.5">
+                  {p.avatar ? (
+                    <>
+                      <img
+                        src={p.avatar}
+                        alt=""
+                        width="48"
+                        height="48"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                        data-avatar-img
+                        class="h-12 w-12 shrink-0 rounded-full bg-black object-cover [&[hidden]]:hidden"
+                      />
+                      <span
+                        aria-hidden="true"
+                        data-avatar-fallback
+                        hidden
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-black font-header text-xl font-bold text-orange [&[hidden]]:hidden"
+                      >
+                        {getInitial(p.name)}
+                      </span>
+                    </>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-black font-header text-xl font-bold text-orange"
+                    >
+                      {getInitial(p.name)}
+                    </span>
+                  )}
+
+                  <div class="flex min-w-0 flex-1 flex-col gap-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <span class="break-words font-header text-[17px] font-bold leading-snug text-[#000]">
+                        {p.name}
+                      </span>
+                      {p.starterGrant && (
+                        <span class="shrink-0 rounded-full border border-orange/40 bg-orange/15 px-2.5 py-0.5 text-[11px] font-bold text-[#000]">
+                          Starter grant
+                        </span>
+                      )}
+                    </div>
+                    {subtitle && (
+                      <p class="m-0 text-sm leading-relaxed text-black/80">
+                        {subtitle}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {hasLinks && (
+                  <div class="mt-auto flex flex-wrap items-center gap-2 border-t border-black/[0.07] pt-3">
+                    {linkedProjects.map((proj) => (
+                      <a
+                        href={proj.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={proj.name}
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-orange/50 bg-white px-3 py-1.5 text-xs font-semibold text-[#000] no-underline transition-colors hover:border-orange hover:bg-orange hover:text-white"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          class="h-3.5 w-3.5 shrink-0"
+                        >
+                          <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" />
+                        </svg>
+                        <span>
+                          {linkedProjects.length > 1
+                            ? proj.name
+                            : "Project"}
+                        </span>
+                      </a>
+                    ))}
+                    {p.github && p.githubUser && (
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`@${p.githubUser}`}
+                        aria-label={`${p.name} on GitHub (@${p.githubUser})`}
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-black/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#000] no-underline transition-colors hover:border-black hover:bg-black hover:text-white"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          class="h-3.5 w-3.5 shrink-0"
+                        >
+                          <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+                        </svg>
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                    {!p.github &&
+                      p.profileUrl &&
+                      p.profileLabel && (
+                        <a
+                          href={p.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-lg border border-black/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#000] no-underline transition-colors hover:border-black hover:bg-black hover:text-white"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 16 16"
+                            fill="currentColor"
+                            class="h-3.5 w-3.5 shrink-0"
+                          >
+                            <path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z" />
+                          </svg>
+                          <span>{p.profileLabel}</span>
+                        </a>
+                      )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ))
+    }
+
+    <p
+      data-fellows-empty
+      hidden
+      class="m-0 rounded-2xl border border-black/10 bg-peach/50 px-5 py-8 text-center text-base text-black/75 [&[hidden]]:hidden"
+    >
+      No fellows match your filter in this tab.
+    </p>
+  </div>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-fellows]")
+    .forEach((root) => {
+      const buttons = Array.from(
+        root.querySelectorAll<HTMLButtonElement>(
+          "[data-group-button]",
+        ),
+      );
+      const panels = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          "[data-group-panel]",
+        ),
+      );
+      const searchInput =
+        root.querySelector<HTMLInputElement>(
+          "[data-fellows-search]",
+        );
+      const emptyState = root.querySelector<HTMLElement>(
+        "[data-fellows-empty]",
+      );
+      const validIds = new Set(
+        buttons
+          .map((b) => b.dataset.groupButton)
+          .filter((id): id is string => Boolean(id)),
+      );
+
+      const applySearch = () => {
+        const query = (searchInput?.value ?? "")
+          .trim()
+          .toLowerCase();
+        const activePanel = panels.find((p) => !p.hidden);
+        if (!activePanel) return;
+
+        let visibleCount = 0;
+        activePanel
+          .querySelectorAll<HTMLElement>("[data-fellow-card]")
+          .forEach((card) => {
+            const haystack = card.dataset.search ?? "";
+            const matches =
+              !query || haystack.includes(query);
+            card.hidden = !matches;
+            if (matches) visibleCount++;
+          });
+
+        if (emptyState) {
+          emptyState.hidden = visibleCount > 0;
+        }
+      };
+
+      const activate = (
+        id: string,
+        { updateHash = false, focus = false } = {},
+      ) => {
+        if (!validIds.has(id)) return;
+        buttons.forEach((button) => {
+          const active = button.dataset.groupButton === id;
+          button.setAttribute(
+            "aria-selected",
+            String(active),
+          );
+          button.tabIndex = active ? 0 : -1;
+          if (active && focus) button.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.groupPanel !== id;
+        });
+        applySearch();
+        if (updateHash) {
+          history.replaceState(null, "", `#${id}`);
+        }
+      };
+
+      const idFromHash = () => {
+        const raw = window.location.hash
+          .replace(/^#/, "")
+          .toLowerCase();
+        const normalized = raw.replace(/^fellows-/, "");
+        return validIds.has(normalized) ? normalized : null;
+      };
+
+      const initialId = idFromHash();
+      if (initialId) activate(initialId);
+
+      window.addEventListener("hashchange", () => {
+        const hashId = idFromHash();
+        if (hashId) activate(hashId);
+      });
+
+      searchInput?.addEventListener("input", applySearch);
+
+      buttons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.groupButton;
+          if (id) activate(id, { updateHash: true });
+        });
+
+        button.addEventListener("keydown", (event) => {
+          let nextIndex: number | null = null;
+          if (event.key === "ArrowRight") {
+            nextIndex = (index + 1) % buttons.length;
+          } else if (event.key === "ArrowLeft") {
+            nextIndex =
+              (index - 1 + buttons.length) % buttons.length;
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = buttons.length - 1;
+          }
+          if (nextIndex !== null) {
+            event.preventDefault();
+            const nextId =
+              buttons[nextIndex].dataset.groupButton;
+            if (nextId) {
+              activate(nextId, {
+                updateHash: true,
+                focus: true,
+              });
+            }
+          }
+        });
+      });
+
+      // Gracefully swap broken remote avatars to the initial-letter badge.
+      const showFallback = (img: HTMLImageElement) => {
+        img.hidden = true;
+        const fallback = img.nextElementSibling;
+        if (
+          fallback instanceof HTMLElement &&
+          fallback.hasAttribute("data-avatar-fallback")
+        ) {
+          fallback.hidden = false;
+        }
+      };
+
+      root
+        .querySelectorAll<HTMLImageElement>(
+          "[data-avatar-img]",
+        )
+        .forEach((img) => {
+          img.addEventListener("error", () =>
+            showFallback(img),
+          );
+          if (img.complete && img.naturalWidth === 0) {
+            showFallback(img);
+          }
+        });
+    });
+</script>

@@ -1,10 +1,18 @@
-<div class="lg:p-8">
-  <h1
-    class="mb-10 mt-20 font-header text-2xl font-bold md:text-3xl lg:mt-40 lg:text-5xl"
-    id="about_us"
+---
+const APPLY_URL =
+  "https://app.bitshala.org/fellowship/applications";
+---
+
+<section
+  aria-labelledby="benefits"
+  class="border-t border-black/10 py-12 lg:py-16"
+>
+  <h2
+    class="mb-8 font-header text-2xl font-bold md:text-3xl lg:text-5xl"
+    id="benefits"
   >
     “Once again, what do I get as a Bitshala Fellow?”
-  </h1>
+  </h2>
 
   <p class="mt-5 text-base md:text-lg lg:text-2xl">
     Well, here’s what all we have to offer you...
@@ -37,4 +45,28 @@
       Credibility: you become a person to watch in Bitcoin
     </li>
   </ul>
-</div>
+</section>
+
+<section id="apply" class="scroll-mt-24 pb-20 pt-4 lg:pb-24">
+  <div
+    class="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-black px-7 py-9 text-white md:px-12 md:py-12"
+  >
+    <div class="flex max-w-[600px] flex-col gap-2">
+      <h2
+        class="m-0 font-header text-2xl font-bold leading-tight text-white md:text-3xl lg:text-[40px]"
+      >
+        Ready to start contributing?
+      </h2>
+      <p class="m-0 text-base leading-relaxed text-white/80 md:text-lg">
+        Tell us about your Bitcoin background and the
+        project or initiative you want to work on.
+      </p>
+    </div>
+    <a
+      href={APPLY_URL}
+      class="inline-flex shrink-0 items-center justify-center rounded-xl bg-orange px-8 py-4 text-center font-header text-xl font-bold text-white no-underline transition-colors hover:bg-white hover:text-[#000] md:text-2xl"
+    >
+      Apply for the Fellowship →
+    </a>
+  </div>
+</section>
