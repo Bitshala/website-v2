@@ -15,7 +15,7 @@ export const newsletters: NewsletterIssue[] = [
     slug: "newsletter-nov-2026",
     title: "A new beginning",
     edition: "Nov 2026 · First edition",
-    date: "2026-11-30",
+    date: "2026-12-04",
     summary:
       "Seven new fellows, six days in Jaipur for BOSS Summit and Bitmela, two cohorts graduated, meetups in three cities and five weekly clubs.",
     cover: "/blogs/newsletter-nov-2026/boss-crew.jpg",
