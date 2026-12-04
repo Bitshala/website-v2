@@ -1,0 +1,1374 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Bitshala Monthly, November 2026: the web version of the first newsletter.
+// Look follows the email: peach ground, charcoal panels, Bitcoin orange.
+const headerProps = {
+  removeHeader: true,
+  removePadding: true,
+};
+const isVisible = true;
+const img = (name: string) =>
+  `/blogs/newsletter-nov-2026/${name}`;
+
+const DISCORD = "https://discord.com/invite/STeQFVEWf9";
+
+type Tone = "dark" | "light" | "orange";
+const glance: {
+  value: string;
+  label: string;
+  tone: Tone;
+}[] = [
+  { value: "56", label: "Active fellows", tone: "dark" },
+  {
+    value: "20",
+    label: "Open-source projects",
+    tone: "light",
+  },
+  { value: "7", label: "New fellows", tone: "light" },
+  { value: "6", label: "Days in Jaipur", tone: "orange" },
+  {
+    value: "10",
+    label: "Fellows on BOSS stage",
+    tone: "dark",
+  },
+  { value: "3", label: "Cohorts graduated", tone: "light" },
+  {
+    value: "3",
+    label: "New cohorts launched",
+    tone: "light",
+  },
+  {
+    value: "4",
+    label: "City meetups in November",
+    tone: "dark",
+  },
+  { value: "5", label: "Weekly clubs", tone: "orange" },
+];
+const toneClass: Record<Tone, string> = {
+  dark: "bg-black text-white",
+  light: "bg-peach text-[#000]",
+  orange: "bg-orange text-[#000]",
+};
+
+const contents = [
+  { id: "fellowships", label: "Fellowships" },
+  { id: "boss", label: "BOSS & Bitmela" },
+  { id: "cohorts", label: "Cohorts" },
+  { id: "events", label: "Events & communities" },
+  { id: "clubs", label: "Weekly clubs" },
+  { id: "ahead", label: "Looking ahead" },
+];
+
+const newFellows = [
+  {
+    name: "Ayush Bansal",
+    project: "Fedimint Observer",
+    html: 'After a 12-month fellowship on Fedimint, Ayush begins a Starter Grant on <a href="https://github.com/fedimint/fedimint-observer">Fedimint Observer</a>, which he co-maintains.',
+    mentor: "Eric Sirion",
+  },
+  {
+    name: "Chaitanya Keyal",
+    project: "SeedSigner",
+    html: "Joins as a reviewer for the 0.8.8 security-hardening release. Since April 2025: 17 merged pull requests and 45+ reviews.",
+    mentor: "Keith Mukai",
+  },
+  {
+    name: "Mayank (wolgwang)",
+    project: "SeedSigner",
+    html: 'Building on Summer of Bitcoin, Mayank is developing a <a href="https://github.com/wolgwang1729/seedsigner-esp32-bootloader">stateless secure bootloader</a> for affordable $15–20 ESP32 boards, without storing secrets in flash.',
+    mentor: "Keith Mukai",
+  },
+  {
+    name: "Prabal Patra",
+    project: "Stable Channels",
+    html: "Improving crash recovery, emergency channel closures and safer payments for dollar-pegged Lightning balances.",
+    mentor: "Tony Klausing",
+  },
+  {
+    name: "Chaitika",
+    project: "Shroud",
+    html: "After a year as a teaching assistant for Learn Bitcoin from the Command Line, Chaitika is contributing to a Silent Payments wallet.",
+    mentor: "Anmol Sharma",
+  },
+  {
+    name: "Digvijay Chand",
+    project: "Education",
+    html: "Joins the educator track as a podcaster, helping make Bitcoin knowledge accessible.",
+  },
+  {
+    name: "Laxita Bijarnia",
+    project: "Education",
+    html: "Joins as a cohort teaching assistant, supporting the next generation of Bitcoin learners.",
+  },
+];
+
+const projects = [
+  {
+    name: "SeedSigner",
+    url: "https://github.com/SeedSigner/seedsigner",
+    who: "President Valentine, Chaitanya Keyal, Mayank",
+    what: "Affordable hardware, audio accessibility, security review and ESP32 support",
+  },
+  {
+    name: "Krux, SeedSigner, embit",
+    url: "https://github.com/selfcustody/krux",
+    who: "tanveer",
+    what: "Silent Payments and MuSig2 on hardware signers",
+  },
+  {
+    name: "Fedimint",
+    url: "https://github.com/fedimint/fedimint",
+    who: "Om Swami, Harsh Dev Pathak, Ayush Bansal",
+    what: "SDK, escrow module and Observer",
+  },
+  {
+    name: "P2Pool v2",
+    url: "https://github.com/p2poolv2",
+    who: "Raunak Kumar",
+    what: "Decentralised mining infrastructure",
+  },
+  {
+    name: "Coinswap",
+    url: "https://github.com/citadel-tech/coinswap",
+    who: "Sarthak Arora",
+    what: "Coinswap protocol",
+  },
+  {
+    name: "Stable Channels",
+    url: "https://github.com/toneloc/stable-channels/",
+    who: "Prabal Patra",
+    what: "Mobile Lightning reliability",
+  },
+  {
+    name: "ZEUS",
+    url: "https://github.com/ZeusLN/zeus",
+    who: "Ajay",
+    what: "Dice-roll entropy for wallet creation",
+  },
+  {
+    name: "rust-esplora-client (BDK)",
+    url: "https://github.com/bitcoindevkit/rust-esplora-client",
+    who: "Rishit Modi",
+    what: "mempool.space and WebSocket APIs",
+  },
+  {
+    name: "ngx-l402",
+    url: "https://github.com/ngx-l402/ngx-l402",
+    who: "Ritik, iamthesvn",
+    what: "Lightning-powered payment gateway for APIs",
+  },
+  {
+    name: "Nostream",
+    url: "https://github.com/cameri/nostream",
+    who: "Abhay Pandey",
+    what: "Relay management and new NIPs",
+  },
+  {
+    name: "Formstr",
+    url: "https://github.com/formstr-hq/formstr-drive",
+    who: "Siddhant, Manas Ranjan Dash",
+    what: "Encrypted file storage and Nostr storage tools",
+  },
+  {
+    name: "ContextVM",
+    url: "https://github.com/contextvm",
+    who: "Khushvendra Singh",
+    what: "Lightning payments for MCP services over Nostr",
+  },
+  {
+    name: "Shopstr",
+    url: "https://github.com/shopstr-eng",
+    who: "Gautam",
+    what: "Marketplace, mobile apps and seller storefronts",
+  },
+  {
+    name: "Shroud",
+    url: "https://github.com/CypherCommons/shroud",
+    who: "Anmol Sharma, Chaitika",
+    what: "Silent Payments wallet (BIP 352)",
+  },
+  {
+    name: "Lightning Payment Soundbox",
+    who: "Duggirala Venkata Sai Viswanath",
+    what: "Audible payment confirmations for merchants",
+  },
+  {
+    name: "Bitshala Learn",
+    url: "https://github.com/bitshala",
+    who: "Priya Rani",
+    what: "Self-paced Bitcoin education",
+  },
+];
+
+const bossDays = [
+  {
+    day: "26 Oct",
+    what: "Arrivals, introductions and community kickoff",
+  },
+  {
+    day: "27 Oct",
+    what: "AI-assisted development, Block’s Goose, libbitcoinkernel, BDK 4.0, Taproot Assets, trusted execution environments and OpenSwap",
+  },
+  {
+    day: "28 Oct",
+    what: "Post-quantum cryptography, zero-knowledge proofs, BitVM, self-custody design, Sovereign Engineering, Penlock, Krux and Nostr",
+  },
+  {
+    day: "29 Oct",
+    what: "Coconut Wallet, Cashu Dev Kit, Lightning protocol fuzzing and open-stage demos",
+  },
+  {
+    day: "30–31 Oct",
+    what: "Bitshala FOSS Stage at Bitmela",
+  },
+];
+
+const graduates = [
+  {
+    cohort: "Mastering Bitcoin",
+    season: "S7",
+    top: [
+      "Marshall Eriksen",
+      "Gaurav Chaudhary",
+      "Abhishek",
+    ],
+    mention: "Honourable mention: Pallab J D Goswami",
+  },
+  {
+    cohort: "Mastering Lightning Network",
+    season: "S4",
+    top: ["Juwon", "Colmwang"],
+    mention:
+      "Honourable mentions: Marshall Eriksen and Kev",
+  },
+];
+
+const running = [
+  {
+    name: "Mastering Bitcoin S8",
+    detail:
+      "8 weeks · 100 joined orientation · no coding needed",
+  },
+  {
+    name: "Building Bitcoin in Rust S2",
+    detail:
+      "11 weeks · learn Rust by building Bitcoin from scratch",
+  },
+  {
+    name: "Bitcoin Protocol Development S3",
+    detail: "6 weeks · Chaincode Labs curriculum",
+  },
+  {
+    name: "Learn Bitcoin from the Command Line S5",
+    detail: "6 weeks · hands-on with Bitcoin Core",
+  },
+  {
+    name: "Mastering Lightning S5",
+    detail:
+      "8 weeks · LN engineering, node ops, channels, routing, security & real-world use cases",
+  },
+];
+
+const meetups = [
+  {
+    meta: "Mumbai · 21 Nov",
+    badge: "Full · Waitlist",
+    title: "Mumbai | Hardware Wallets",
+    url: "https://x.com/bitshala_org/status/2124335334154789201",
+    image: img("mumbai-hardware-wallets.jpg"),
+    alt: "Hardware wallets workshop in Mumbai",
+    body: "Led by Amol in Andheri, participants explored hardware signing, compared SeedSigner and Trezor, and set up a multisig wallet on testnet. The workshop reached full capacity, with a waiting list.",
+  },
+  {
+    meta: "Chennai · 21 Nov",
+    title: "Chennai | Ecash 101",
+    url: "https://x.com/bitshala_org/status/2124333884175434052",
+    image: img("chennai-ecash.jpg"),
+    alt: "Ecash 101 meetup in Chennai",
+    body: "Led by Bala at Awfis RR Towers, participants explored private digital payments, the trade-offs of ecash, and hands-on demos with Cashu and Fedimint wallets.",
+  },
+  {
+    meta: "Pune · 28 Nov",
+    title: "Pune | Bitcoin Traceability",
+    url: "https://x.com/bitshala_org/status/2127241567203426616",
+    image: img("pune-traceability.jpg"),
+    alt: "Bitcoin traceability meetup in Pune",
+    body: "Led by GKills in Pune, we explored on-chain visibility, transaction graphs, and practical ways to preserve financial privacy in self-custody.",
+  },
+];
+
+const cities = [
+  { city: "Mumbai", lead: "Amol" },
+  { city: "Chennai", lead: "Bala" },
+  { city: "Pune", lead: "GKills" },
+  { city: "Hyderabad", lead: "Jagan Mohan" },
+  { city: "Vadodara", lead: "Satori" },
+  { city: "Bengaluru", lead: "Paperpsych" },
+];
+
+const clubs = [
+  {
+    day: "Mon",
+    name: "Latest in Bitcoin Tech",
+    host: "Bala",
+    body: "Exploring MuSig2 implementation and Taproot-enabled Lightning channels.",
+  },
+  {
+    day: "Tue",
+    name: "Bitcoin Hardware & Sovereignty",
+    host: "Shivam",
+    body: "Examining hardware security, disposable virtual environments, clipboard scrapers and deceptive recruitment scams.",
+  },
+  {
+    day: "Wed",
+    name: "TradFi & Bitcoin",
+    host: "Digant",
+    body: "Featuring Vijay from Pledg on bitcoin-backed fiat loans, 2-of-3 multisig arrangements, LTV thresholds, margin calls and tax considerations.",
+  },
+  {
+    day: "Thu",
+    name: "Cryptographic Foundations of Bitcoin",
+    host: "Kartikeya Sharma",
+    body: "Our six-month cryptography deep-dive crossed its midpoint, advancing through Shamir’s Secret Sharing, Feldman VSS, Pedersen DKG and FROST.",
+  },
+  {
+    day: "Fri",
+    name: "Reading Club",
+    host: "Rajendra",
+    body: "We completed Lyn Alden’s Broken Money, examining internet-native protocols, surveillance risks and financial privacy. On 27 November we unveiled our next selection: An Illustrated Guide to AI Agents by Maarten Grootendorst and Jay Alammar.",
+  },
+];
+
+const ctas = [
+  {
+    kicker: "Learn",
+    label: "Explore active study tracks",
+    url: "https://app.bitshala.org",
+    cls: "bg-black text-white",
+    kickerCls: "text-white/60",
+  },
+  {
+    kicker: "Participate",
+    label: "Join our Discord server",
+    url: DISCORD,
+    cls: "bg-orange text-[#000]",
+    kickerCls: "text-[#000]/70",
+  },
+  {
+    kicker: "Connect",
+    label: "Discover local city gatherings",
+    url: "https://luma.com/bitshala",
+    cls: "border border-black/15 bg-[#fff] text-[#000]",
+    kickerCls: "text-black/60",
+  },
+  {
+    kicker: "Follow",
+    label: "@bitshala_org",
+    url: "https://x.com/bitshala_org",
+    cls: "border border-black/15 bg-[#fff] text-[#000]",
+    kickerCls: "text-black/60",
+  },
+];
+---
+
+<Layout
+  title="Bitshala Monthly · November 2026"
+  headerProps={headerProps}
+  isVisible={isVisible}
+>
+  <article
+    class="newsletter bg-peach pb-16 pt-20 font-base text-black lg:pb-24 lg:pt-28"
+  >
+    <div class="mx-auto max-w-screen-xl px-4 md:px-8">
+      <a
+        href="/blogs#newsletter"
+        class="mb-5 inline-flex items-center gap-1 font-header text-sm font-bold text-black/70 hover:text-orange"
+        >← All newsletters</a
+      >
+
+      <!-- Hero: text beside the crew photo on wide screens -->
+      <header class="card bg-black text-white">
+        <div
+          class="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12"
+        >
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span
+                class="rounded-full bg-orange px-3 py-1.5 text-xs font-bold tracking-widest text-[#000]"
+                >NOV 2026 · FIRST EDITION</span
+              >
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-white/60"
+                >Bitshala monthly newsletter</span
+              >
+            </div>
+            <h1
+              class="mt-6 font-header text-5xl font-bold leading-[1.02] md:text-7xl xl:text-8xl"
+            >
+              A new <span class="text-orange"
+                >beginning</span
+              >
+            </h1>
+            <p
+              class="mt-6 text-lg leading-relaxed md:text-xl"
+            >
+              Welcome to the first edition of the Bitshala
+              Monthly Newsletter.
+            </p>
+            <p
+              class="mt-6 font-header text-2xl font-bold text-orange md:text-3xl"
+            >
+              Think of it as Bitshala’s monthly proof of
+              work.
+            </p>
+          </div>
+          <figure>
+            <img
+              src={img("boss-crew.jpg")}
+              width="672"
+              height="211"
+              alt="The BOSS Summit Winter 2026 crew in matching pink T-shirts, Jaipur"
+              class="w-full rounded-2xl"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <figcaption
+              class="mt-2 text-sm font-bold text-white/75"
+            >
+              The BOSS Summit Winter 2026 crew in Jaipur.
+            </figcaption>
+          </figure>
+        </div>
+        <div
+          class="mt-8 grid gap-4 border-t border-white/15 pt-8 text-white/80 md:grid-cols-2 md:gap-10 md:text-lg"
+        >
+          <p class="leading-relaxed">
+            Every single day, week, and month, something new
+            happens in our world. Builders deploy fresh
+            code, newcomers discover their path into open
+            source, a new vulnerability is found, new
+            initiatives launch, and grass-roots Bitcoin
+            groups gather throughout India. However,
+            significant portions of this effort unfold
+            behind the scenes.
+          </p>
+          <p class="leading-relaxed">
+            We felt this was the ideal moment to highlight
+            these journeys and inspire more developers to
+            step into open source. Going forward, each issue
+            will feature fellow projects, educational
+            milestones, the individuals driving progress,
+            and ways you can take part.
+          </p>
+        </div>
+      </header>
+
+      <!-- At a glance: one strip of nine on wide screens -->
+      <section class="card mt-5 bg-white">
+        <h2 class="section-title !mt-0">
+          November at a glance
+        </h2>
+        <div
+          class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 xl:grid-cols-9"
+        >
+          {
+            glance.map((s) => (
+              <div
+                class={`rounded-2xl px-4 py-4 ${toneClass[s.tone]}`}
+              >
+                <div class="font-header text-3xl font-bold md:text-4xl">
+                  {s.value}
+                </div>
+                <div class="mt-1 text-sm leading-snug opacity-90">
+                  {s.label}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Section bar: sticks under the navbar, scrolls sideways on phones -->
+      <nav
+        aria-label="In this issue"
+        class="section-nav sticky top-16 z-20 -mx-4 mt-5 bg-peach/95 px-4 py-3 backdrop-blur md:-mx-8 md:px-8 lg:top-[88px]"
+      >
+        <ol class="no-scrollbar flex gap-2 overflow-x-auto">
+          {
+            contents.map((c, i) => (
+              <li class="shrink-0">
+                <a
+                  href={`#${c.id}`}
+                  data-section-link={c.id}
+                  class="flex items-center gap-2 whitespace-nowrap rounded-full border border-black/15 bg-[#fff] px-4 py-2 font-header text-sm font-bold transition-colors hover:border-orange"
+                >
+                  <span class="text-orange">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {c.label}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <!-- 01 Fellowships -->
+      <section id="fellowships" class="card mt-3 bg-white">
+        <div
+          class="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12"
+        >
+          <div>
+            <p class="eyebrow">
+              01 / Fellowships and starter grants
+            </p>
+            <h2 class="section-title">
+              Building Bitcoin, one contribution at a time
+            </h2>
+            <p class="prose-p">
+              Open-source software is the foundation of
+              Bitcoin. Through Bitshala Fellowships and
+              Starter Grants, we support the people who
+              write code, review contributions, test
+              software and maintain the infrastructure on
+              which Bitcoin depends.
+            </p>
+          </div>
+          <div
+            class="rounded-2xl bg-black px-6 py-5 text-white md:text-lg"
+          >
+            <div
+              class="font-header text-5xl font-bold text-orange"
+            >
+              56
+            </div>
+            <div class="mt-1">
+              active fellows: 23 building, 23 teaching and
+              growing communities, and three doing both.
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title">
+          Meet our seven new fellows
+        </h3>
+        <div
+          class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {
+            newFellows.map((f) => (
+              <div class="flex flex-col rounded-2xl bg-peach p-5">
+                <div class="font-header text-xl font-bold text-[#000]">
+                  {f.name}
+                </div>
+                <div class="mt-0.5 text-xs font-bold uppercase tracking-widest text-black/60">
+                  {f.project}
+                </div>
+                <p
+                  class="rich mt-3 flex-1 text-[15px] leading-relaxed"
+                  set:html={f.html}
+                />
+                {f.mentor && (
+                  <p class="mt-3 text-sm text-black/70">
+                    Mentor:{" "}
+                    <b class="text-black">{f.mentor}</b>
+                  </p>
+                )}
+              </div>
+            ))
+          }
+          <div
+            class="flex items-end rounded-2xl bg-orange p-5"
+          >
+            <p
+              class="font-header text-xl font-bold leading-snug text-[#000]"
+            >
+              From learning to teaching to building. This is
+              the journey we want to enable more often.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">
+          What our fellows are building
+        </h3>
+        <p class="prose-p !mt-2">
+          From self-custody and payment infrastructure to
+          privacy, mining and decentralised applications.
+        </p>
+        <ul
+          class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
+          {
+            projects.map((p) => (
+              <li class="rounded-2xl border border-black/10 bg-[#fff] px-5 py-4">
+                <div class="font-header text-lg font-bold text-[#000]">
+                  {p.url ? (
+                    <a
+                      href={p.url}
+                      class="underline decoration-orange decoration-2 underline-offset-4 hover:text-orange"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {p.name}
+                    </a>
+                  ) : (
+                    p.name
+                  )}
+                </div>
+                <div class="mt-0.5 text-sm text-black/60">
+                  {p.who}
+                </div>
+                <div class="mt-2 text-[15px] leading-snug">
+                  {p.what}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- 02 BOSS -->
+      <section
+        id="boss"
+        class="card mt-5 bg-black text-white"
+      >
+        <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <p class="eyebrow !text-white/60">
+              02 / BOSS Summit Winter 2026 and Bitmela
+            </p>
+            <h2 class="section-title !text-white">
+              Six days in <span class="text-orange"
+                >Jaipur.</span
+              >
+            </h2>
+            <p class="prose-p !text-white/85">
+              BOSS Summit brings together people already
+              building, reviewing or designing Bitcoin
+              open-source software. Across 25 sessions and
+              an open stage, builders explored everything
+              from AI tooling and post-quantum cryptography
+              to Lightning security, self-custody, ecash and
+              decentralised storage. The focus was on the
+              work itself.
+            </p>
+            <figure class="mt-6">
+              <img
+                src={img("boss-hall.jpg")}
+                width="586"
+                height="283"
+                alt="A full hall at BOSS Summit, attendees raising paddles during a session"
+                class="w-full rounded-2xl"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption
+                class="mt-2 text-sm font-bold text-white/80"
+              >
+                A full hall, paddles up.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="flex flex-col justify-between gap-10">
+            <ol class="space-y-4">
+              {
+                bossDays.map((d) => (
+                  <li class="flex items-start gap-4">
+                    <span class="w-[92px] shrink-0 rounded-lg bg-orange px-2 py-1.5 text-center text-sm font-bold text-[#000]">
+                      {d.day}
+                    </span>
+                    <span class="pt-1 leading-relaxed md:text-lg">
+                      {d.what}
+                    </span>
+                  </li>
+                ))
+              }
+            </ol>
+            <blockquote
+              class="mr-1.5 rounded-2xl bg-white p-6 text-[#000] shadow-[6px_6px_0_0_#FA8816] md:p-8"
+            >
+              <p
+                class="font-header text-2xl font-bold leading-snug md:text-3xl"
+              >
+                “Submit code only if you understand it well
+                enough to have written it yourself.”
+              </p>
+              <footer class="mt-3 text-sm text-black/70">
+                Anmol Sharma, on AI-assisted pull requests
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mt-5 bg-white">
+        <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <h2 class="section-title !mt-0">
+              Taking open source to Bitmela
+            </h2>
+            <p class="prose-p">
+              India hosted its first Bitcoin festival,
+              moving beyond standard conference formats to
+              celebrate monetary technology and artificial
+              intelligence. Bitshala supported
+              <a href="https://thebitmela.com/" class="link"
+                >Bitmela</a
+              > as a sponsor while running the FOSS Stage over
+              two days.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div
+                class="rounded-2xl bg-orange px-5 py-4 text-[#000]"
+              >
+                <div class="font-header text-4xl font-bold">
+                  1,000+
+                </div>
+                <div class="text-sm">attendees</div>
+              </div>
+              <div
+                class="rounded-2xl bg-black px-5 py-4 text-white"
+              >
+                <div class="font-header text-4xl font-bold">
+                  40+
+                </div>
+                <div class="text-sm">speakers</div>
+              </div>
+            </div>
+            <p class="prose-p">
+              The gathering united Bitcoiners from India,
+              Sri Lanka, Kenya, Nigeria, the Philippines,
+              South Africa, South Korea, Brazil, Thailand,
+              and around the globe.
+            </p>
+          </div>
+          <figure class="lg:pt-2">
+            <img
+              src={img("jaipur-dinner.jpg")}
+              width="557"
+              height="257"
+              alt="Attendees at a candlelit terrace dinner in Jaipur"
+              class="w-full rounded-2xl bg-black"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="mt-2 text-sm font-bold">
+              Some of the best conversations happened off
+              the schedule, over dinner on a Jaipur terrace.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="prose-p max-w-4xl">
+          We extend our gratitude to
+          <a
+            href="https://x.com/travelwbitcoin"
+            class="link">Anuja</a
+          >,
+          <a href="https://x.com/studentofbtc" class="link"
+            >Santosh</a
+          >, and
+          <a href="https://x.com/palashwrites" class="link"
+            >Palash</a
+          > for bringing India’s first Bitcoin festival to life.
+          Special thanks also go to <a
+            href="https://www.vinteum.org"
+            class="link">Vinteum</a
+          > for enabling qlrd and TheMhv to participate in the
+          BOSS Summit, as well as the <a
+            href="https://x.com/Coconut_BTC"
+            class="link">Coconut Wallet</a
+          >
+          team for travelling from South Korea.
+        </p>
+        <a
+          href="https://x.com/bitshala_org/status/2123632214948856135"
+          class="cta-link"
+        >
+          Read the full BOSS Summit recap →
+        </a>
+      </section>
+
+      <!-- 03 Cohorts -->
+      <section id="cohorts" class="card mt-5 bg-white">
+        <p class="eyebrow">03 / Cohorts</p>
+        <h2 class="section-title">
+          From understanding Bitcoin to building it
+        </h2>
+        <p class="prose-p max-w-4xl">
+          Every developer begins their journey at step one.
+          Through our structured study tracks, participants
+          bridge the gap between initial interest and
+          meaningful open-source work. This past month, we
+          celebrated two graduating groups while launching
+          two fresh learning tracks.
+        </p>
+
+        <div
+          class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12"
+        >
+          <div>
+            <h3 class="sub-title !mt-0">
+              Celebrating our graduates
+            </h3>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              {
+                graduates.map((g) => (
+                  <div class="rounded-2xl bg-black p-6 text-white">
+                    <p class="text-xs font-bold uppercase tracking-widest text-white/60">
+                      Cohort graduation
+                    </p>
+                    <p class="mt-2 font-header text-2xl font-bold">
+                      {g.cohort}{" "}
+                      <span class="text-orange">
+                        {g.season}
+                      </span>
+                    </p>
+                    <p class="mt-4 text-xs font-bold uppercase tracking-widest text-white/60">
+                      Top participants
+                    </p>
+                    <ol class="mt-2 space-y-1 font-bold">
+                      {g.top.map((name, i) => (
+                        <li>
+                          <span class="inline-block w-8 tabular-nums text-orange">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          {name}
+                        </li>
+                      ))}
+                    </ol>
+                    <p class="mt-4 text-sm text-white/75">
+                      {g.mention}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+            <p class="prose-p">
+              A special mention to <b class="text-[#000]"
+                >Marshall Eriksen</b
+              >
+              for earning recognition in both cohorts in the same
+              month.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="sub-title !mt-0">
+              Learning continues
+            </h3>
+            <ul
+              class="mt-4 divide-y divide-black/10 overflow-hidden rounded-2xl bg-peach"
+            >
+              {
+                running.map((c) => (
+                  <li class="px-5 py-3.5">
+                    <b class="text-[#000]">{c.name}</b>
+                    <div class="text-[15px] text-black/80">
+                      {c.detail}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="mt-8 flex flex-col gap-5 rounded-2xl bg-orange p-6 text-[#000] md:flex-row md:items-center md:justify-between md:p-8"
+        >
+          <div class="max-w-3xl">
+            <p
+              class="text-xs font-bold uppercase tracking-widest"
+            >
+              Open for registration
+            </p>
+            <p class="mt-2 text-lg leading-relaxed">
+              <b>Programming Bitcoin S3</b> starts 4 December
+              (9 weeks, Python and regtest). <b
+                >Mastering Bitcoin S9</b
+              > and
+              <b>Mastering Lightning Network S5</b> are also open.
+            </p>
+          </div>
+          <a
+            href="https://app.bitshala.org"
+            class="shrink-0 self-start rounded-full bg-black px-6 py-3 font-header font-bold text-white hover:bg-[#000] md:self-center"
+            >Apply at app.bitshala.org →</a
+          >
+        </div>
+      </section>
+
+      <!-- 04 Events -->
+      <section id="events" class="card mt-5 bg-white">
+        <p class="eyebrow">
+          04 / Events and local communities
+        </p>
+        <h2 class="section-title">
+          Taking Bitcoin education beyond the screen
+        </h2>
+        <p class="prose-p max-w-4xl">
+          Local communities create spaces where people can
+          meet, ask questions, experiment with technology
+          and learn from one another. November’s meetup
+          calendar spans three cities, with Mumbai and
+          Chennai hosting hands-on workshops on 21 November
+          and Pune on 28 November.
+        </p>
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          {
+            meetups.map((m) => (
+              <div class="flex flex-col overflow-hidden rounded-2xl bg-peach">
+                <img
+                  src={m.image}
+                  alt={m.alt}
+                  class="aspect-[4/3] w-full bg-black object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="p-5">
+                  <p class="text-xs font-bold uppercase tracking-widest text-black/60">
+                    {m.meta}
+                    {m.badge && (
+                      <span class="ml-2 whitespace-nowrap rounded-full bg-orange px-2 py-0.5 text-[#000]">
+                        {m.badge}
+                      </span>
+                    )}
+                  </p>
+                  <a
+                    href={m.url}
+                    class="mt-2 block font-header text-xl font-bold text-[#000] underline decoration-orange decoration-2 underline-offset-4 hover:text-orange"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {m.title}
+                  </a>
+                  <p class="mt-2 text-[15px] leading-relaxed">
+                    {m.body}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div
+          class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12"
+        >
+          <div>
+            <h3 class="sub-title !mt-0">
+              Supporting the next generation of founders
+            </h3>
+            <p class="prose-p">
+              On 15 November, we gathered for an online
+              Office Hours session featuring <a
+                href="https://x.com/James_of_Arc"
+                class="link">James from Ârc Sri Lanka</a
+              >, a continuous accelerator and hacker house
+              supported by
+              <a
+                href="https://x.com/FulgurVentures"
+                class="link">Fulgur Ventures</a
+              >. Following an engaging open exchange,
+              builders leading Bitcoin, Nostr, and
+              open-source AI projects across South and
+              Southeast Asia joined 1-on-1 mentorship
+              sessions.
+            </p>
+            <p class="prose-p">
+              Designed to guide early-stage founders through
+              their building journey, the Q&A offered
+              actionable feedback, strategic direction, and
+              avenues for ongoing backing.
+            </p>
+            <a
+              href="https://x.com/bitshala_org/status/2121868989462901157"
+              class="cta-link"
+            >
+              Catch the complete conversation →
+            </a>
+          </div>
+          <div>
+            <h3 class="sub-title !mt-0">
+              Beyond code: growing local communities
+            </h3>
+            <p class="prose-p">
+              Guiding study groups, hosting weekly sessions,
+              and driving grass-roots meetups, our educator
+              fellows power efforts nationwide:
+            </p>
+            <ul
+              class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3"
+            >
+              {
+                cities.map((c) => (
+                  <li class="rounded-2xl border border-black/10 bg-[#fff] px-4 py-3">
+                    <div class="text-xs font-bold uppercase tracking-widest text-black/60">
+                      {c.city}
+                    </div>
+                    <div class="font-header text-lg font-bold text-[#000]">
+                      {c.lead}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+            <a
+              href="https://luma.com/bitshala"
+              class="cta-link"
+            >
+              Explore the calendar for local gatherings near
+              you →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Clubs -->
+      <section
+        id="clubs"
+        class="card mt-5 bg-black text-white"
+      >
+        <div
+          class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-12"
+        >
+          <div>
+            <p class="eyebrow !text-white/60">
+              05 / Five weekly clubs
+            </p>
+            <h2 class="section-title !text-white">
+              A community that never stops learning
+            </h2>
+            <p class="prose-p !text-white/85">
+              Beyond our structured study tracks, our weekly
+              clubs provide open spaces for technical
+              discussions, curiosity and ongoing
+              exploration, largely guided by our educator
+              fellows.
+            </p>
+          </div>
+          <div class="lg:text-right">
+            <p
+              class="font-header text-3xl font-bold md:text-4xl"
+            >
+              Five clubs. <span class="text-orange"
+                >Five evenings.</span
+              >
+            </p>
+            <p
+              class="mt-1 text-xs font-bold uppercase tracking-widest text-white/60"
+            >
+              Mon–Fri · 8 PM IST · Bitshala Discord
+            </p>
+          </div>
+        </div>
+        <ul
+          class="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-5"
+        >
+          {
+            clubs.map((c) => (
+              <li class="flex flex-col rounded-2xl bg-white/[0.07] p-5">
+                <span class="w-fit rounded-lg bg-orange px-3 py-1 text-xs font-bold uppercase text-[#000]">
+                  {c.day}
+                </span>
+                <b class="mt-3 font-header text-lg leading-snug">
+                  {c.name}
+                </b>
+                <span class="text-sm text-white/60">
+                  with {c.host}
+                </span>
+                <p class="mt-2 text-[15px] leading-relaxed text-white/85">
+                  {c.body}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={DISCORD} class="cta-link"
+          >Join us on Bitshala Discord →</a
+        >
+      </section>
+
+      <!-- 06 Ahead -->
+      <section id="ahead" class="card mt-5 bg-white">
+        <p class="eyebrow">
+          06 / Collaborators, contributors and future
+          horizons
+        </p>
+        <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <h2 class="section-title">
+              The journey moves forward
+            </h2>
+            <p class="prose-p">
+              Open-source growth thrives on collaboration.
+              Our sincere gratitude goes out to HRF,
+              OpenSats, Btrust, Bitmela, Vinteum, Ârc Sri
+              Lanka and Pledg, alongside dedicated mentors,
+              engineers, educators, and community drivers
+              who dedicate their time to guiding others.
+            </p>
+            <p class="prose-p">
+              We would also like to extend our appreciation
+              to Duggirala Venkata Sai Viswanath, who
+              completed a six-month fellowship on 30
+              November. His technical contributions to the
+              <a
+                href="https://x.com/bitshala_org/status/2115719583160238363"
+                class="link">Lightning Payment Soundbox</a
+              >
+              showcase how open-source infrastructure translates
+              into real-world tools.
+            </p>
+          </div>
+          <div>
+            <h2 class="section-title">
+              Looking ahead to December
+            </h2>
+            <p class="prose-p">
+              Programming Bitcoin S3 kicks off on 4
+              December. Registrations are still open for
+              Mastering Bitcoin S9 and Mastering Lightning
+              Network S5, alongside our active technical
+              fellowships, educational cohorts, and
+              grass-roots city meetups.
+            </p>
+          </div>
+        </div>
+        <div
+          class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {
+            ctas.map((c) => (
+              <a
+                href={c.url}
+                class={`block rounded-2xl px-5 py-5 transition-transform hover:-translate-y-0.5 ${c.cls}`}
+              >
+                <span
+                  class={`text-xs font-bold uppercase tracking-widest ${c.kickerCls}`}
+                >
+                  {c.kicker}
+                </span>
+                <span class="mt-1 block font-header text-lg font-bold">
+                  {c.label} →
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Sign-off -->
+      <section class="card mt-5 bg-white">
+        <div
+          class="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-12"
+        >
+          <div>
+            <h2 class="section-title !mt-0">
+              Before we sign off, we’d love to hear from
+              you.
+            </h2>
+            <p class="prose-p">
+              This may be our first newsletter, but we hope
+              it becomes a conversation rather than a
+              one-way update.
+            </p>
+            <p class="prose-p">
+              Are you building something interesting with
+              Bitcoin, Nostr, or AI? Have you made your
+              first open-source contribution? Is there a
+              project, person or initiative that deserves
+              more attention? Write back to us. We’d love to
+              hear your story and, wherever possible, help
+              bring your work to a wider audience.
+            </p>
+            <p class="prose-p">
+              If you reside in a city with an active
+              Bitshala presence, we invite you to join our
+              local meetups. Alternatively, if we haven’t
+              established a footprint in your area yet, we
+              would love to connect. Organising a meet-up
+              doesn’t require deep expertise or prior
+              experience, just a shared curiosity and the
+              drive to build something impactful together.
+            </p>
+          </div>
+          <div class="flex flex-col justify-end gap-6">
+            <div
+              class="rounded-2xl bg-peach p-6 md:text-lg"
+            >
+              Want to start a Bitcoin meetup in your city?
+              Write to
+              <a
+                href="mailto:contact@bitshala.org"
+                class="link">contact@bitshala.org</a
+              >. Let’s explore how we can make it happen
+              together.
+            </div>
+            <p class="leading-relaxed">
+              Thank you for reading our first edition. We’ll
+              be back next month with more stories, more
+              contributions and more proof of work.
+            </p>
+            <div>
+              <p
+                class="font-header text-2xl font-bold text-[#000] md:text-3xl"
+              >
+                Keep learning. Keep building.
+                <span class="border-b-4 border-orange"
+                  >Keep sharing.</span
+                >
+              </p>
+              <p class="mt-2 font-bold text-black/70">
+                Team Bitshala
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <a
+        href="/blogs#newsletter"
+        class="mt-10 inline-flex items-center gap-1 font-header font-bold text-black/70 hover:text-orange"
+        >← All newsletters</a
+      >
+    </div>
+  </article>
+
+  <style>
+    .newsletter :global(.card) {
+      border-radius: 1.5rem;
+      padding: 2rem 1.25rem;
+      scroll-margin-top: 8.5rem;
+    }
+    @media (min-width: 768px) {
+      .newsletter :global(.card) {
+        padding: 2.75rem 2.5rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .newsletter :global(.card) {
+        padding: 3.5rem 3.5rem;
+        scroll-margin-top: 10.5rem;
+      }
+    }
+    .newsletter :global(.eyebrow) {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(51, 51, 51, 0.6);
+    }
+    .newsletter :global(.section-title) {
+      margin-top: 0.5rem;
+      font-family: "Apfel Grotezk", sans-serif;
+      font-size: clamp(1.875rem, 3.6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #000;
+    }
+    .newsletter :global(.sub-title) {
+      margin-top: 2.75rem;
+      font-family: "Apfel Grotezk", sans-serif;
+      font-size: clamp(1.375rem, 2vw, 1.75rem);
+      font-weight: 700;
+      color: #000;
+    }
+    .newsletter :global(.prose-p) {
+      margin-top: 1rem;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+    .newsletter :global(.link),
+    .newsletter :global(.rich a) {
+      font-weight: 700;
+      color: #000;
+      text-decoration: underline;
+      text-decoration-color: #fa8816;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .newsletter :global(.link:hover),
+    .newsletter :global(.rich a:hover) {
+      color: #fa8816;
+    }
+    .newsletter :global(.cta-link) {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-family: "Apfel Grotezk", sans-serif;
+      font-weight: 700;
+      color: #fa8816;
+    }
+    .newsletter :global(.cta-link:hover) {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .newsletter :global(a:focus-visible) {
+      outline: 3px solid #fa8816;
+      outline-offset: 2px;
+    }
+    .newsletter
+      :global([data-section-link][aria-current="true"]) {
+      background: #333333;
+      border-color: #333333;
+      color: #f7f7f7;
+    }
+    .no-scrollbar {
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+
+  <script>
+    // Highlight the section-bar chip for the section in view, and keep that
+    // chip scrolled into sight on phones.
+    const links = new Map(
+      Array.from(
+        document.querySelectorAll<HTMLAnchorElement>(
+          "[data-section-link]",
+        ),
+      ).map((a) => [a.dataset.sectionLink!, a]),
+    );
+    let current: string | null = null;
+    const setCurrent = (id: string | null) => {
+      if (id === current) return;
+      current = id;
+      links.forEach((a, key) => {
+        if (key === id) {
+          a.setAttribute("aria-current", "true");
+          const bar = a.closest("ol");
+          if (bar) {
+            const offset =
+              a.getBoundingClientRect().left -
+              bar.getBoundingClientRect().left;
+            bar.scrollTo({
+              left: bar.scrollLeft + offset - 8,
+              behavior: "smooth",
+            });
+          }
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    };
+    const sections = Array.from(links.keys())
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      let active: string | null = null;
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= line)
+          active = s.id;
+      }
+      setCurrent(active);
+    };
+    window.addEventListener("scroll", update, {
+      passive: true,
+    });
+    update();
+  </script>
+</Layout>
