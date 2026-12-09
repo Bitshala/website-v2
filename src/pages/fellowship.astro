@@ -11,48 +11,44 @@ const APPLY_URL =
 
 <Layout
   title="Bitshala Fellowship"
-  headerProps={{ removeHeader: true, removePadding: true }}
+  headerProps={{
+    image: "/header/Apprenticeship_Hero.webp",
+    removePadding: true,
+  }}
   isVisible={true}
 >
-  <div class="bg-white text-black">
-    <!-- Hero -->
-    <header
-      class="bg-black pb-20 pt-[148px] text-white lg:pb-28 lg:pt-[188px]"
-    >
-      <div class="mx-auto max-w-screen-xl px-6 lg:px-8">
-        <div
-          class="mx-auto flex flex-col items-center text-center"
-        >
-          <h1
-            class="m-0 font-header text-[clamp(44px,7.5vw,112px)] font-bold leading-none tracking-[-0.02em] text-white"
-          >
-            Bitshala <span class="text-orange"
-              >Fellowship</span
-            >
-          </h1>
-          <p
-            class="mt-5 max-w-[820px] text-[18px] font-medium leading-[1.35] text-white/90 md:mt-6 md:text-[24px] lg:text-[30px]"
-          >
-            Launchpad for serious Bitcoin contributors in
-            India &amp; Global South. <br
-              class="hidden lg:inline"
-            /> Work on critical open-source projects or lead
-            education initiatives.
-          </p>
-          <div
-            class="mt-8 flex w-full justify-center lg:mt-10"
-          >
-            <a
-              href={APPLY_URL}
-              class="inline-flex w-full max-w-[460px] items-center justify-center rounded-xl bg-white px-8 py-3.5 text-center text-[17px] font-bold leading-[1.2] text-[#333] no-underline transition-colors hover:bg-orange hover:text-white md:py-4 md:text-[20px]"
-            >
-              Apply for the Fellowship
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
+  <div
+    slot="headerChild"
+    class="mx-auto -mt-16 flex max-w-screen-xl flex-col"
+  >
+    <div slot="after-heading">
+      <h1
+        class="text-center font-header text-4xl font-bold leading-[100%] text-[#F7F7F7] [text-shadow:6px_6px_24px_rgba(0,0,0,0.32)] md:text-6xl lg:text-[124px]"
+      >
+        Bitshala Fellowship
+      </h1>
+      <p
+        class="mt-3 px-4 text-center text-[18px] font-medium leading-[120%] text-[#F7F7F7] [text-shadow:4px_4px_8px_rgba(0,0,0,0.55)] md:mt-5 md:px-0 md:text-[24px] lg:text-[32px]"
+      >
+        Launchpad for serious Bitcoin contributors in India
+        &amp; Global South. <br class="hidden lg:inline" /> Work
+        on critical open-source projects or lead education initiatives.
+      </p>
 
+      <div
+        class="mt-5 flex w-full flex-col justify-center px-4 font-bold md:px-0 lg:mt-10 lg:flex-row"
+      >
+        <a
+          href={APPLY_URL}
+          class="mx-3 flex items-center justify-center rounded-lg bg-white p-3 text-center text-[16px] font-bold leading-[120%] text-[#333] transition-colors hover:bg-orange hover:text-white hover:outline-none md:text-[20px] lg:w-1/2 lg:rounded-xl lg:p-4"
+        >
+          Apply for the Fellowship
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white text-black">
     <main class="mx-auto max-w-screen-xl px-6 lg:px-8">
       <About />
       <DevProjects />
