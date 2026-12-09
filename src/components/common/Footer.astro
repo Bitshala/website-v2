@@ -1,5 +1,9 @@
 ---
 const currentYear = new Date().getFullYear();
+// Set PUBLIC_NEWSLETTER_ENDPOINT to connect the footer form to a backend or
+// mailing list API (expects POST JSON: { email }).
+const newsletterEndpoint =
+  import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT ?? "";
 
 const list = [
   {
@@ -119,58 +123,308 @@ const list = [
       }
     </div>
     <div
-      class="mt-5 flex flex-row-reverse justify-between px-3 sm:justify-between lg:pl-20 lg:w-2/5 lg:flex-col lg:items-start lg:justify-normal"
+      class="mt-5 flex flex-col px-3 lg:mt-0 lg:w-2/5 lg:pl-20 lg:pr-10"
     >
-      <div class="-ml-16 mt-10 flex gap-4 lg:ml-0">
-        <a href="https://x.com/bitshala_org">
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/logo/1.png"
-            class="h-8 scale-125 lg:h-10"
-            alt=""
-          />
-        </a>
-        <a href="https://www.youtube.com/@bitshala">
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/logo/2.png"
-            class="h-8 lg:h-10"
-            alt=""
-          />
-        </a>
-        <a href="https://www.linkedin.com/company/bitshala">
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/logo/3.png"
-            class="h-8 lg:h-10"
-            alt=""
-          />
-        </a>
-        <a
-          href="https://primal.net/p/npub1m495fdq2e8jleptdq6ruzpmz0esjttln2rjx7dxj9w4zvxs48y3q5pu22l"
+      <div id="newsletter-subscribe" class="my-4 w-full max-w-md">
+        <p
+          class="my-2 font-header text-sm text-white text-opacity-60 lg:text-xl"
         >
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/logo/4.png"
-            class="h-8 lg:h-10"
-            alt=""
+          Subscribe to our newsletter
+        </p>
+        <p class="text-sm text-white/80 lg:text-base">
+          Get Bitshala Monthly updates in your inbox.
+        </p>
+        <form
+          class="mt-4 flex flex-col gap-2.5 sm:flex-row lg:flex-col xl:flex-row"
+          data-newsletter-form
+          data-endpoint={newsletterEndpoint}
+        >
+          <label for="footer-newsletter-email" class="sr-only">
+            Email address
+          </label>
+          <input
+            id="footer-newsletter-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="Enter your email"
+            class="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/40 lg:text-base"
           />
-        </a>
+          <button
+            type="submit"
+            class="whitespace-nowrap rounded-xl bg-orange px-5 py-3 font-header text-sm font-bold text-[#000] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 lg:text-base"
+          >
+            Subscribe
+          </button>
+        </form>
+        <p
+          data-newsletter-status
+          role="status"
+          aria-live="polite"
+          class="mt-2 min-h-[1.25rem] text-sm"
+        ></p>
       </div>
-      <p
-        class="text-md mt-10 block px-1 text-left lg:hidden"
+
+      <div
+        class="flex flex-row-reverse justify-between sm:justify-between lg:flex-col lg:items-start lg:justify-normal"
       >
-        Copyright © {currentYear} <br /> Bitshala
-      </p>
-      <p
-        class="-ml-16 mt-5 hidden px-1 text-base lg:ml-0 lg:block lg:text-lg"
-      >
-        Copyright © {currentYear} Bitshala
-      </p>
+        <div class="-ml-16 mt-10 flex gap-4 lg:ml-0 lg:mt-6">
+          <a href="https://x.com/bitshala_org">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/logo/1.png"
+              class="h-8 scale-125 lg:h-10"
+              alt=""
+            />
+          </a>
+          <a href="https://www.youtube.com/@bitshala">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/logo/2.png"
+              class="h-8 lg:h-10"
+              alt=""
+            />
+          </a>
+          <a href="https://www.linkedin.com/company/bitshala">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/logo/3.png"
+              class="h-8 lg:h-10"
+              alt=""
+            />
+          </a>
+          <a
+            href="https://primal.net/p/npub1m495fdq2e8jleptdq6ruzpmz0esjttln2rjx7dxj9w4zvxs48y3q5pu22l"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/logo/4.png"
+              class="h-8 lg:h-10"
+              alt=""
+            />
+          </a>
+        </div>
+        <p
+          class="text-md mt-10 block px-1 text-left lg:hidden"
+        >
+          Copyright © {currentYear} <br /> Bitshala
+        </p>
+        <p
+          class="-ml-16 mt-5 hidden px-1 text-base lg:ml-0 lg:block lg:text-lg"
+        >
+          Copyright © {currentYear} Bitshala
+        </p>
+      </div>
     </div>
   </div>
 </footer>
+
+<div
+  data-newsletter-pill
+  class="fixed bottom-4 right-4 z-40 flex items-center gap-1 rounded-full bg-white p-1.5 pl-4 text-black shadow-[0_12px_32px_rgba(0,0,0,0.22)] transition-all duration-300 sm:bottom-6 sm:right-6"
+>
+  <a
+    href="#newsletter-subscribe"
+    data-newsletter-pill-link
+    class="rounded-full py-1.5 pr-1 font-header text-xs font-bold tracking-wide text-black transition-colors hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange sm:text-sm"
+  >
+    Subscribe to our newsletter
+  </a>
+  <button
+    type="button"
+    data-newsletter-pill-dismiss
+    aria-label="Dismiss newsletter indicator"
+    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm text-black/60 transition-colors hover:bg-black/10 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+  >
+    ✕
+  </button>
+</div>
+
+<script>
+  const PILL_STORAGE_KEY = "bitshala-newsletter-pill-dismissed";
+  const form = document.querySelector<HTMLFormElement>(
+    "[data-newsletter-form]",
+  );
+  const status = document.querySelector<HTMLElement>(
+    "[data-newsletter-status]",
+  );
+  const pill = document.querySelector<HTMLElement>(
+    "[data-newsletter-pill]",
+  );
+  const pillLink = document.querySelector<HTMLAnchorElement>(
+    "[data-newsletter-pill-link]",
+  );
+  const pillDismiss = document.querySelector<HTMLButtonElement>(
+    "[data-newsletter-pill-dismiss]",
+  );
+  const newsletterSection = document.getElementById(
+    "newsletter-subscribe",
+  );
+  const emailInput = document.getElementById(
+    "footer-newsletter-email",
+  ) as HTMLInputElement | null;
+
+  let pillDismissed = false;
+  let footerVisible = false;
+
+  const readDismissed = () => {
+    try {
+      return sessionStorage.getItem(PILL_STORAGE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  };
+
+  const saveDismissed = () => {
+    try {
+      sessionStorage.setItem(PILL_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage errors in restricted contexts.
+    }
+  };
+
+  const syncPillVisibility = () => {
+    if (!pill) return;
+    const shouldHide = pillDismissed || footerVisible;
+    pill.classList.toggle("opacity-0", shouldHide);
+    pill.classList.toggle("translate-y-3", shouldHide);
+    pill.classList.toggle("pointer-events-none", shouldHide);
+    pill.setAttribute("aria-hidden", String(shouldHide));
+    const tabIndex = shouldHide ? -1 : 0;
+    if (pillLink) pillLink.tabIndex = tabIndex;
+    if (pillDismiss) pillDismiss.tabIndex = tabIndex;
+  };
+
+  if (pill) {
+    pillDismissed = readDismissed();
+    if (pillDismissed) {
+      pill.hidden = true;
+    } else {
+      syncPillVisibility();
+    }
+
+    pillDismiss?.addEventListener("click", () => {
+      pillDismissed = true;
+      saveDismissed();
+      syncPillVisibility();
+      pill.hidden = true;
+    });
+
+    pillLink?.addEventListener("click", (event) => {
+      if (!newsletterSection) return;
+      event.preventDefault();
+      newsletterSection.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      window.setTimeout(() => {
+        emailInput?.focus({ preventScroll: true });
+      }, 450);
+    });
+
+    if (newsletterSection && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          footerVisible = entries.some(
+            (entry) => entry.isIntersecting,
+          );
+          syncPillVisibility();
+        },
+        { threshold: 0.15 },
+      );
+      observer.observe(newsletterSection);
+    }
+  }
+
+  if (form && status) {
+    const input = form.querySelector<HTMLInputElement>(
+      'input[name="email"]',
+    );
+    const button = form.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+
+    const setStatus = (
+      message: string,
+      tone: "success" | "error" | "info",
+    ) => {
+      status.textContent = message;
+      status.classList.remove(
+        "text-[#68D391]",
+        "text-[#FF8A8A]",
+        "text-orange",
+      );
+      if (tone === "success") {
+        status.classList.add("text-[#68D391]");
+      } else if (tone === "error") {
+        status.classList.add("text-[#FF8A8A]");
+      } else {
+        status.classList.add("text-orange");
+      }
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!input || !button) return;
+
+      const email = input.value.trim();
+      if (!email || !input.checkValidity()) {
+        setStatus("Enter a valid email address.", "error");
+        input.focus();
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint?.trim();
+      if (!endpoint) {
+        setStatus(
+          "Newsletter signup is not connected yet. Email contact@bitshala.org to subscribe.",
+          "info",
+        );
+        return;
+      }
+
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.textContent = "Subscribing...";
+      setStatus("", "info");
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ email }),
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        form.reset();
+        pillDismissed = true;
+        saveDismissed();
+        syncPillVisibility();
+        if (pill) pill.hidden = true;
+        setStatus(
+          "Subscribed. Watch your inbox for the next issue.",
+          "success",
+        );
+      } catch {
+        setStatus(
+          "Could not subscribe right now. Try again later.",
+          "error",
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel ?? "Subscribe";
+      }
+    });
+  }
+</script>
