@@ -20,6 +20,14 @@ const list = [
     ],
   },
   {
+    name: "IRL",
+    subMenu: [
+      { name: "Bitspace", link: "/bitspace" },
+      { name: "Meetups", link: "/meetups" },
+    ],
+  },
+  { name: "Blogs & Podcasts", link: "/blogs" },
+  {
     name: "Bitcoin Career",
     subMenu: [
       { name: "Study cohorts", link: "/cohorts" },
@@ -29,14 +37,6 @@ const list = [
       { name: "Resources", link: "/resources" },
     ],
   },
-  {
-    name: "IRL",
-    subMenu: [
-      { name: "Bitspace", link: "/bitspace" },
-      { name: "Meetups", link: "/meetups" },
-    ],
-  },
-  { name: "Blogs & Podcasts", link: "/blogs" },
 ];
 
 const mobileList = [
@@ -58,6 +58,14 @@ const mobileList = [
     ],
   },
   {
+    name: "IRL Funzzz",
+    subMenu: [
+      { name: "Bitspace", link: "/bitspace" },
+      { name: "Meetups", link: "/meetups" },
+    ],
+  },
+  { name: "Blogs & Podcasts", link: "/blogs", subMenu: [] },
+  {
     name: "Bitcoin Career",
     subMenu: [
       { name: "Study cohorts", link: "/cohorts" },
@@ -67,15 +75,7 @@ const mobileList = [
       { name: "Resources", link: "/resources" },
     ],
   },
-  {
-    name: "IRL Funzzz",
-    subMenu: [
-      { name: "Bitspace", link: "/bitspace" },
-      { name: "Meetups", link: "/meetups" },
-    ],
-  },
   { name: "Social Clubs ", link: "/clubs", subMenu: [] },
-  { name: "Blogs & Podcasts", link: "/blogs", subMenu: [] },
 ];
 
 const target = (link?: string) =>
