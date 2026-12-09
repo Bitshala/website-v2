@@ -13,12 +13,18 @@ const list = [
     ],
   },
   {
-    name: "BOSS",
-    link: "/boss",
+    name: "Events",
+    subMenu: [
+      { name: "BOSS", link: "/boss" },
+      { name: "Bitmela", link: "https://thebitmela.com/" },
+    ],
   },
   {
-    name: "Bitmela",
-    link: "https://thebitmela.com/",
+    name: "IRL",
+    subMenu: [
+      { name: "Bitspace", link: "/bitspace" },
+      { name: "Meetups", link: "/meetups" },
+    ],
   },
   {
     name: "Bitcoin Career",
@@ -26,12 +32,10 @@ const list = [
       { name: "Study cohorts", link: "/cohorts" },
       { name: "Bitcoin Clubs", link: "/clubs" },
       { name: "Fellowship", link: "/fellowship" },
-      { name: "Chaincode BOSS", link: "/chaincodeboss" },
+      { name: "Chaincode BOSS", link: "https://bosschallenge.xyz/" },
       { name: "Resources", link: "/resources" },
     ],
   },
-  { name: "Bitspace", link: "/bitspace" },
-  { name: "Meetups", link: "/meetups" },
   { name: "Blogs & Podcasts", link: "/blogs" },
 ];
 
@@ -46,16 +50,11 @@ const mobileList = [
       },
     ],
   },
-  { name: "BOSS", link: "/boss", subMenu: [] },
-  { name: "Bitmela", link: "https://thebitmela.com/", subMenu: [] },
   {
-    name: "Bitcoin Career",
+    name: "Events",
     subMenu: [
-      { name: "Study cohorts", link: "/cohorts" },
-      { name: "Bitcoin Clubs", link: "/clubs" },
-      { name: "Fellowship", link: "/fellowship" },
-      { name: "Chaincode BOSS", link: "/chaincodeboss" },
-      { name: "Resources", link: "/resources" },
+      { name: "BOSS", link: "/boss" },
+      { name: "Bitmela", link: "https://thebitmela.com/" },
     ],
   },
   {
@@ -63,6 +62,16 @@ const mobileList = [
     subMenu: [
       { name: "Bitspace", link: "/bitspace" },
       { name: "Meetups", link: "/meetups" },
+    ],
+  },
+  {
+    name: "Bitcoin Career",
+    subMenu: [
+      { name: "Study cohorts", link: "/cohorts" },
+      { name: "Bitcoin Clubs", link: "/clubs" },
+      { name: "Fellowship", link: "/fellowship" },
+      { name: "Chaincode BOSS", link: "https://bosschallenge.xyz/" },
+      { name: "Resources", link: "/resources" },
     ],
   },
   { name: "Social Clubs ", link: "/clubs", subMenu: [] },
@@ -125,6 +134,12 @@ const accordionHeader =
                         <div class="flex flex-col bg-black bg-opacity-90 p-2">
                           <a
                             href={link}
+                            target={target(link)}
+                            rel={
+                              link.startsWith("http")
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
                             class="block rounded-lg p-2 text-white hover:text-orange"
                           >
                             <p class="font-header text-xl font-bold">
@@ -257,7 +272,16 @@ const accordionHeader =
                   <div class="block w-full py-4 text-sm font-light antialiased">
                     {item.subMenu.map((subItem) => (
                       <div class="ml-2 font-header text-base text-white">
-                        <a href={subItem.link}>- {subItem.name}</a>
+                        <a
+                          href={subItem.link}
+                          target={target(subItem.link)}
+                          rel={
+                            subItem.link.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          >- {subItem.name}</a
+                        >
                       </div>
                     ))}
                   </div>
