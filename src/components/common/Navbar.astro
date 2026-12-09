@@ -13,12 +13,11 @@ const list = [
     ],
   },
   {
-    name: "BOSS",
-    link: "/boss",
-  },
-  {
-    name: "Bitmela",
-    link: "https://thebitmela.com/",
+    name: "Events",
+    subMenu: [
+      { name: "BOSS", link: "/boss" },
+      { name: "Bitmela", link: "https://thebitmela.com/" },
+    ],
   },
   {
     name: "Bitcoin Career",
@@ -46,8 +45,13 @@ const mobileList = [
       },
     ],
   },
-  { name: "BOSS", link: "/boss", subMenu: [] },
-  { name: "Bitmela", link: "https://thebitmela.com/", subMenu: [] },
+  {
+    name: "Events",
+    subMenu: [
+      { name: "BOSS", link: "/boss" },
+      { name: "Bitmela", link: "https://thebitmela.com/" },
+    ],
+  },
   {
     name: "Bitcoin Career",
     subMenu: [
@@ -125,6 +129,12 @@ const accordionHeader =
                         <div class="flex flex-col bg-black bg-opacity-90 p-2">
                           <a
                             href={link}
+                            target={target(link)}
+                            rel={
+                              link.startsWith("http")
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
                             class="block rounded-lg p-2 text-white hover:text-orange"
                           >
                             <p class="font-header text-xl font-bold">
@@ -257,7 +267,16 @@ const accordionHeader =
                   <div class="block w-full py-4 text-sm font-light antialiased">
                     {item.subMenu.map((subItem) => (
                       <div class="ml-2 font-header text-base text-white">
-                        <a href={subItem.link}>- {subItem.name}</a>
+                        <a
+                          href={subItem.link}
+                          target={target(subItem.link)}
+                          rel={
+                            subItem.link.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          >- {subItem.name}</a
+                        >
                       </div>
                     ))}
                   </div>
