@@ -14,8 +14,7 @@ const latest = newsletters[0];
   aria-modal="true"
   aria-labelledby="newsletter-popup-title"
   aria-describedby="newsletter-popup-desc"
-  hidden
-  class="fixed inset-0 z-[100] flex items-end justify-center bg-[#000]/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-6"
+  class="fixed inset-0 z-[100] hidden items-end justify-center bg-[#000]/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-6"
 >
   <div
     data-newsletter-popup-panel
@@ -127,6 +126,13 @@ const latest = newsletters[0];
     }
   };
 
+  // Closed = Tailwind's `hidden` class (display: none). Don't use the
+  // `hidden` attribute here: the `flex` utility overrides it, leaving an
+  // invisible full-page overlay that swallows every click.
+  const isOpen = () => !!popup && !popup.classList.contains("hidden");
+  const show = () => popup?.classList.replace("hidden", "flex");
+  const hide = () => popup?.classList.replace("flex", "hidden");
+
   let lastFocused: HTMLElement | null = null;
   let closeTimer: number | undefined;
 
@@ -159,8 +165,10 @@ const latest = newsletters[0];
   const open = () => {
     if (!popup || !panel) return;
     markSeen();
+    window.clearTimeout(closeTimer);
     lastFocused = document.activeElement as HTMLElement | null;
-    popup.hidden = false;
+    show();
+    void popup.offsetWidth; // commit display before animating opacity
     document.documentElement.style.overflow = "hidden";
     // Next frame so the fade/slide transition runs.
     requestAnimationFrame(() => {
@@ -172,14 +180,14 @@ const latest = newsletters[0];
   };
 
   function close() {
-    if (!popup || !panel || popup.hidden) return;
+    if (!popup || !panel || !isOpen()) return;
     popup.classList.add("opacity-0");
     panel.classList.add("translate-y-6");
     document.removeEventListener("keydown", onKeydown);
     document.documentElement.style.overflow = "";
     window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(() => {
-      popup.hidden = true;
+      hide();
     }, 300);
     lastFocused?.focus?.({ preventScroll: true });
   }
@@ -197,7 +205,7 @@ const latest = newsletters[0];
     // Close shortly after a successful signup from the popup, so the
     // success message is readable first.
     document.addEventListener(SUBSCRIBED_EVENT, () => {
-      if (!popup.hidden) window.setTimeout(close, 1800);
+      if (isOpen()) window.setTimeout(close, 1800);
     });
 
     if (!hasSeen() && !isSubscribed()) {
