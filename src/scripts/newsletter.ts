@@ -1,7 +1,14 @@
 // Shared newsletter signup for every [data-newsletter-form] on the page
-// (footer, home calendar block, first-visit popup). Each form posts
-// { email } as JSON to its data-endpoint and writes feedback into the
-// [data-newsletter-status] element inside the same [data-newsletter] wrapper.
+// (home calendar block, first-visit popup). Each form posts the email to the
+// Google Sheet web app in data-endpoint (scripts/newsletter-sheet.gs), then
+// swaps itself for the [data-newsletter-success] panel in the same
+// [data-newsletter] wrapper.
+
+// Same rule as isValidEmail() in scripts/newsletter-sheet.gs: plain
+// addresses only, so the client never shows success for an email the sheet
+// would reject.
+const EMAIL_PATTERN = /^[a-z0-9][a-z0-9._%+-]{0,63}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+const REQUEST_TIMEOUT_MS = 15000;
 
 export const SUBSCRIBED_KEY = "bitshala-newsletter-subscribed";
 export const SUBSCRIBED_EVENT = "bitshala:newsletter-subscribed";
@@ -30,6 +37,18 @@ const setStatus = (status: HTMLElement, message: string, tone: Tone) => {
   status.dataset.tone = message ? tone : "";
 };
 
+// Swap a form for its success panel. Returns false if it has none.
+const showSuccess = (form: HTMLFormElement, focus: boolean) => {
+  const success = form
+    .closest<HTMLElement>("[data-newsletter]")
+    ?.querySelector<HTMLElement>("[data-newsletter-success]");
+  if (!success) return false;
+  form.classList.replace("flex", "hidden");
+  success.classList.replace("hidden", "flex");
+  if (focus) success.focus({ preventScroll: true });
+  return true;
+};
+
 const bindForm = (form: HTMLFormElement) => {
   if (form.dataset.bound === "1") return;
   form.dataset.bound = "1";
@@ -47,8 +66,8 @@ const bindForm = (form: HTMLFormElement) => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const email = input.value.trim();
-    if (!email || !input.checkValidity()) {
+    const email = input.value.trim().toLowerCase();
+    if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
       setStatus(status, "Enter a valid email address.", "error");
       input.focus();
       return;
@@ -69,35 +88,72 @@ const bindForm = (form: HTMLFormElement) => {
     button.textContent = "Subscribing...";
     setStatus(status, "", "info");
 
+    // Sent to the sheet script as "website" (its honeypot parameter).
+    const honeypot =
+      form.querySelector<HTMLInputElement>('input[name="hp_ref"]')?.value ??
+      "";
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(
+      () => controller.abort(),
+      REQUEST_TIMEOUT_MS,
+    );
+
     try {
+      // A form-encoded POST is a "simple" CORS request (no preflight), and
+      // Apps Script answers with Access-Control-Allow-Origin: *, so we can
+      // read its JSON and only show success once the row is saved.
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ email }),
+        body: new URLSearchParams({
+          email,
+          page: location.pathname,
+          website: honeypot,
+        }),
+        signal: controller.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!data.ok) {
+        if (data.error === "invalid_email") {
+          setStatus(status, "Enter a valid email address.", "error");
+          input.focus();
+          return;
+        }
+        throw new Error(data.error ?? "rejected");
+      }
 
       form.reset();
-      setStatus(
-        status,
-        "Subscribed. Watch your inbox for the next issue.",
-        "success",
-      );
+      // The always-present status region announces the result to screen
+      // readers; when the visible success panel shows, keep it sr-only so
+      // the message isn't shown twice.
+      setStatus(status, "You're subscribed! Thanks for joining.", "success");
+      if (showSuccess(form, true)) status.classList.add("sr-only");
       markSubscribed();
     } catch {
       setStatus(status, "Could not subscribe right now. Try again later.", "error");
     } finally {
+      window.clearTimeout(timer);
       button.disabled = false;
       button.textContent = originalLabel ?? "Subscribe";
     }
   });
 };
 
+let listening = false;
+
 export const initNewsletterForms = () => {
   document
     .querySelectorAll<HTMLFormElement>("[data-newsletter-form]")
     .forEach(bindForm);
+
+  // A signup from one form (e.g. the popup) updates the others on the page.
+  if (!listening) {
+    listening = true;
+    document.addEventListener(SUBSCRIBED_EVENT, () => {
+      document
+        .querySelectorAll<HTMLFormElement>("[data-newsletter-form]")
+        .forEach((form) => showSuccess(form, false));
+    });
+  }
 };

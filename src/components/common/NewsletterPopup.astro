@@ -18,7 +18,7 @@ const latest = newsletters[0];
 >
   <div
     data-newsletter-popup-panel
-    class="relative flex max-h-full w-full max-w-4xl translate-y-6 flex-col overflow-y-auto rounded-t-3xl bg-white shadow-2xl transition-transform duration-300 sm:rounded-3xl lg:flex-row"
+    class="relative flex max-h-[90dvh] w-full max-w-4xl translate-y-6 flex-col overflow-y-auto rounded-t-3xl bg-white shadow-2xl transition-transform duration-300 sm:rounded-3xl lg:flex-row"
   >
     <button
       type="button"
@@ -129,18 +129,25 @@ const latest = newsletters[0];
   // Closed = Tailwind's `hidden` class (display: none). Don't use the
   // `hidden` attribute here: the `flex` utility overrides it, leaving an
   // invisible full-page overlay that swallows every click.
-  const isOpen = () => !!popup && !popup.classList.contains("hidden");
+  let closing = false;
+  const isOpen = () =>
+    !!popup && !closing && !popup.classList.contains("hidden");
   const show = () => popup?.classList.replace("hidden", "flex");
   const hide = () => popup?.classList.replace("flex", "hidden");
 
   let lastFocused: HTMLElement | null = null;
   let closeTimer: number | undefined;
+  let previousOverflow = "";
 
+  // Visible, tabbable controls only: skips the honeypot input and the form's
+  // controls once it has been swapped for the success panel.
   const focusables = () =>
     Array.from(
       popup?.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), input:not([disabled])',
       ) ?? [],
+    ).filter(
+      (el) => el.tabIndex >= 0 && el.getClientRects().length > 0,
     );
 
   const onKeydown = (event: KeyboardEvent) => {
@@ -153,7 +160,11 @@ const latest = newsletters[0];
     if (items.length === 0) return;
     const first = items[0];
     const last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
+    if (!popup?.contains(document.activeElement)) {
+      // Focus drifted outside (e.g. a click on plain text): pull it back.
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
@@ -166,9 +177,12 @@ const latest = newsletters[0];
     if (!popup || !panel) return;
     markSeen();
     window.clearTimeout(closeTimer);
+    closing = false;
     lastFocused = document.activeElement as HTMLElement | null;
+    popup.classList.remove("pointer-events-none");
     show();
     void popup.offsetWidth; // commit display before animating opacity
+    previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     // Next frame so the fade/slide transition runs.
     requestAnimationFrame(() => {
@@ -181,13 +195,16 @@ const latest = newsletters[0];
 
   function close() {
     if (!popup || !panel || !isOpen()) return;
-    popup.classList.add("opacity-0");
+    closing = true;
+    // Let clicks through to the page while it fades out.
+    popup.classList.add("opacity-0", "pointer-events-none");
     panel.classList.add("translate-y-6");
     document.removeEventListener("keydown", onKeydown);
-    document.documentElement.style.overflow = "";
+    document.documentElement.style.overflow = previousOverflow;
     window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(() => {
       hide();
+      closing = false;
     }, 300);
     lastFocused?.focus?.({ preventScroll: true });
   }
@@ -205,7 +222,7 @@ const latest = newsletters[0];
     // Close shortly after a successful signup from the popup, so the
     // success message is readable first.
     document.addEventListener(SUBSCRIBED_EVENT, () => {
-      if (isOpen()) window.setTimeout(close, 1800);
+      if (isOpen()) window.setTimeout(close, 3000);
     });
 
     if (!hasSeen() && !isSubscribed()) {
