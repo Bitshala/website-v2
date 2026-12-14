@@ -20,6 +20,6 @@ export default defineConfig({
   redirects: {
     "/apply": "/cohorts",
     "/chaincodeboss":
-      "http://bitshala.boss2026.com/",
+      "https://bosschallenge.xyz/",
   },
 });
