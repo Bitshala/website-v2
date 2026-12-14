@@ -20,6 +20,6 @@ export default defineConfig({
   redirects: {
     "/apply": "/cohorts",
     "/chaincodeboss":
-      "https://bosschallenge.xyz/",
+      "https://tally.so/r/X5589O?referrer=bitshala",
   },
 });
