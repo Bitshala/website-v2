@@ -21,7 +21,7 @@ const SHEET_NAME = "Subscribers";
 function doPost(e) {
   const params = (e && e.parameter) || {};
   const email = String(params.email || "").trim().toLowerCase();
-  const page = String(params.page || "").slice(0, 200);
+  const page = cleanPage(params.page);
 
   if (!isValidEmail(email)) return json({ ok: false, error: "invalid_email" });
 
@@ -54,6 +54,13 @@ function isValidEmail(email) {
   // Values starting with these would be read as a formula by Sheets.
   if (/^[=+\-@]/.test(email)) return false;
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// Only a site path like "/blogs" is kept. Anything else (for example a
+// value starting with "=") is dropped so Sheets never reads it as a formula.
+function cleanPage(value) {
+  const page = String(value || "").trim().slice(0, 200);
+  return /^\/[A-Za-z0-9\/._~%-]*$/.test(page) ? page : "";
 }
 
 function json(body) {

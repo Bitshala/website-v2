@@ -31,6 +31,18 @@ const setStatus = (status: HTMLElement, message: string, tone: Tone) => {
   status.dataset.tone = message ? tone : "";
 };
 
+// Swap a form for its success panel. Returns false if it has none.
+const showSuccess = (form: HTMLFormElement, focus: boolean) => {
+  const success = form
+    .closest<HTMLElement>("[data-newsletter]")
+    ?.querySelector<HTMLElement>("[data-newsletter-success]");
+  if (!success) return false;
+  form.classList.add("hidden");
+  success.classList.replace("hidden", "flex");
+  if (focus) success.focus({ preventScroll: true });
+  return true;
+};
+
 const bindForm = (form: HTMLFormElement) => {
   if (form.dataset.bound === "1") return;
   form.dataset.bound = "1";
@@ -38,9 +50,6 @@ const bindForm = (form: HTMLFormElement) => {
   const wrapper = form.closest<HTMLElement>("[data-newsletter]");
   const status = wrapper?.querySelector<HTMLElement>(
     "[data-newsletter-status]",
-  );
-  const success = wrapper?.querySelector<HTMLElement>(
-    "[data-newsletter-success]",
   );
   const input = form.querySelector<HTMLInputElement>('input[name="email"]');
   const button = form.querySelector<HTMLButtonElement>(
@@ -85,11 +94,7 @@ const bindForm = (form: HTMLFormElement) => {
 
       form.reset();
       setStatus(status, "", "info");
-      if (success) {
-        form.classList.add("hidden");
-        success.classList.replace("hidden", "flex");
-        success.focus({ preventScroll: true });
-      } else {
+      if (!showSuccess(form, true)) {
         setStatus(status, "You're subscribed! Thanks for joining.", "success");
       }
       markSubscribed();
@@ -102,8 +107,20 @@ const bindForm = (form: HTMLFormElement) => {
   });
 };
 
+let listening = false;
+
 export const initNewsletterForms = () => {
   document
     .querySelectorAll<HTMLFormElement>("[data-newsletter-form]")
     .forEach(bindForm);
+
+  // A signup from one form (e.g. the popup) updates the others on the page.
+  if (!listening) {
+    listening = true;
+    document.addEventListener(SUBSCRIBED_EVENT, () => {
+      document
+        .querySelectorAll<HTMLFormElement>("[data-newsletter-form]")
+        .forEach((form) => showSuccess(form, false));
+    });
+  }
 };
