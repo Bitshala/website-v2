@@ -4,6 +4,12 @@
 // swaps itself for the [data-newsletter-success] panel in the same
 // [data-newsletter] wrapper.
 
+// Same rule as isValidEmail() in scripts/newsletter-sheet.gs: plain
+// addresses only, so the client never shows success for an email the sheet
+// would reject.
+const EMAIL_PATTERN = /^[a-z0-9][a-z0-9._%+-]{0,63}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+const REQUEST_TIMEOUT_MS = 15000;
+
 export const SUBSCRIBED_KEY = "bitshala-newsletter-subscribed";
 export const SUBSCRIBED_EVENT = "bitshala:newsletter-subscribed";
 
@@ -37,7 +43,7 @@ const showSuccess = (form: HTMLFormElement, focus: boolean) => {
     .closest<HTMLElement>("[data-newsletter]")
     ?.querySelector<HTMLElement>("[data-newsletter-success]");
   if (!success) return false;
-  form.classList.add("hidden");
+  form.classList.replace("flex", "hidden");
   success.classList.replace("hidden", "flex");
   if (focus) success.focus({ preventScroll: true });
   return true;
@@ -60,8 +66,8 @@ const bindForm = (form: HTMLFormElement) => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const email = input.value.trim();
-    if (!email || !input.checkValidity()) {
+    const email = input.value.trim().toLowerCase();
+    if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
       setStatus(status, "Enter a valid email address.", "error");
       input.focus();
       return;
@@ -82,15 +88,39 @@ const bindForm = (form: HTMLFormElement) => {
     button.textContent = "Subscribing...";
     setStatus(status, "", "info");
 
+    const honeypot =
+      form.querySelector<HTMLInputElement>('input[name="website"]')?.value ??
+      "";
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(
+      () => controller.abort(),
+      REQUEST_TIMEOUT_MS,
+    );
+
     try {
-      // Apps Script web apps send no CORS headers, so the response is
-      // opaque: a resolved fetch means the request reached Google, which is
-      // all the browser lets us see.
-      await fetch(endpoint, {
+      // A form-encoded POST is a "simple" CORS request (no preflight), and
+      // Apps Script answers with Access-Control-Allow-Origin: *, so we can
+      // read its JSON and only show success once the row is saved.
+      const res = await fetch(endpoint, {
         method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams({ email, page: location.pathname }),
+        body: new URLSearchParams({
+          email,
+          page: location.pathname,
+          website: honeypot,
+        }),
+        signal: controller.signal,
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!data.ok) {
+        if (data.error === "invalid_email") {
+          setStatus(status, "Enter a valid email address.", "error");
+          input.focus();
+          return;
+        }
+        throw new Error(data.error ?? "rejected");
+      }
 
       form.reset();
       setStatus(status, "", "info");
@@ -101,6 +131,7 @@ const bindForm = (form: HTMLFormElement) => {
     } catch {
       setStatus(status, "Could not subscribe right now. Try again later.", "error");
     } finally {
+      window.clearTimeout(timer);
       button.disabled = false;
       button.textContent = originalLabel ?? "Subscribe";
     }
