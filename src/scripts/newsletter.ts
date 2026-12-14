@@ -21,13 +21,15 @@ export const isSubscribed = () => {
   }
 };
 
-const markSubscribed = () => {
+const markSubscribed = (kind: SuccessKind) => {
   try {
     localStorage.setItem(SUBSCRIBED_KEY, "1");
   } catch {
     // Ignore storage errors in restricted contexts.
   }
-  document.dispatchEvent(new CustomEvent(SUBSCRIBED_EVENT));
+  document.dispatchEvent(
+    new CustomEvent<SuccessKind>(SUBSCRIBED_EVENT, { detail: kind }),
+  );
 };
 
 type Tone = "success" | "error" | "info";
@@ -37,12 +39,38 @@ const setStatus = (status: HTMLElement, message: string, tone: Tone) => {
   status.dataset.tone = message ? tone : "";
 };
 
+type SuccessKind = "new" | "already" | "returning";
+
+const SUCCESS_TEXT: Record<SuccessKind, { title: string; body: string }> = {
+  new: {
+    title: "You're subscribed!",
+    body: "Thanks for joining. Bitshala Monthly will land in your inbox.",
+  },
+  already: {
+    title: "You're already subscribed",
+    body: "That email is already on the list, so there's nothing more to do.",
+  },
+  returning: {
+    title: "You're subscribed",
+    body: "This browser already signed up. Bitshala Monthly lands in your inbox.",
+  },
+};
+
 // Swap a form for its success panel. Returns false if it has none.
-const showSuccess = (form: HTMLFormElement, focus: boolean) => {
+const showSuccess = (
+  form: HTMLFormElement,
+  focus: boolean,
+  kind: SuccessKind = "new",
+) => {
   const success = form
     .closest<HTMLElement>("[data-newsletter]")
     ?.querySelector<HTMLElement>("[data-newsletter-success]");
   if (!success) return false;
+  const text = SUCCESS_TEXT[kind];
+  const title = success.querySelector("[data-newsletter-success-title]");
+  const body = success.querySelector("[data-newsletter-success-body]");
+  if (title) title.textContent = text.title;
+  if (body) body.textContent = text.body;
   form.classList.replace("flex", "hidden");
   success.classList.replace("hidden", "flex");
   if (focus) success.focus({ preventScroll: true });
@@ -113,7 +141,11 @@ const bindForm = (form: HTMLFormElement) => {
         signal: controller.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        already?: boolean;
+        error?: string;
+      };
       if (!data.ok) {
         if (data.error === "invalid_email") {
           setStatus(status, "Enter a valid email address.", "error");
@@ -127,9 +159,11 @@ const bindForm = (form: HTMLFormElement) => {
       // The always-present status region announces the result to screen
       // readers; when the visible success panel shows, keep it sr-only so
       // the message isn't shown twice.
-      setStatus(status, "You're subscribed! Thanks for joining.", "success");
-      if (showSuccess(form, true)) status.classList.add("sr-only");
-      markSubscribed();
+      const kind: SuccessKind = data.already ? "already" : "new";
+      const text = SUCCESS_TEXT[kind];
+      setStatus(status, `${text.title}. ${text.body}`, "success");
+      if (showSuccess(form, true, kind)) status.classList.add("sr-only");
+      markSubscribed(kind);
     } catch {
       setStatus(status, "Could not subscribe right now. Try again later.", "error");
     } finally {
@@ -143,17 +177,24 @@ const bindForm = (form: HTMLFormElement) => {
 let listening = false;
 
 export const initNewsletterForms = () => {
-  document
-    .querySelectorAll<HTMLFormElement>("[data-newsletter-form]")
-    .forEach(bindForm);
+  const forms = document.querySelectorAll<HTMLFormElement>(
+    "[data-newsletter-form]",
+  );
+  forms.forEach(bindForm);
+
+  // This browser already subscribed: show that instead of the email box.
+  if (isSubscribed()) {
+    forms.forEach((form) => showSuccess(form, false, "returning"));
+  }
 
   // A signup from one form (e.g. the popup) updates the others on the page.
   if (!listening) {
     listening = true;
-    document.addEventListener(SUBSCRIBED_EVENT, () => {
+    document.addEventListener(SUBSCRIBED_EVENT, (event) => {
+      const kind = (event as CustomEvent<SuccessKind>).detail ?? "new";
       document
         .querySelectorAll<HTMLFormElement>("[data-newsletter-form]")
-        .forEach((form) => showSuccess(form, false));
+        .forEach((form) => showSuccess(form, false, kind));
     });
   }
 };

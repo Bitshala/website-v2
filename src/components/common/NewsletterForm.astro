@@ -100,10 +100,14 @@ const dark = theme === "dark";
       </svg>
     </span>
     <div>
-      <p class="font-header text-base font-bold lg:text-lg">
+      <p
+        data-newsletter-success-title
+        class="font-header text-base font-bold lg:text-lg"
+      >
         You're subscribed!
       </p>
       <p
+        data-newsletter-success-body
         class:list={[
           "text-sm",
           dark ? "text-white/80" : "text-black/70",

@@ -51,7 +51,9 @@ function doPost(e) {
           .getValues()
           .map((r) => String(r[0]).trim().toLowerCase())
       : [];
-    if (existing.indexOf(email) !== -1) return json({ ok: true });
+    if (existing.indexOf(email) !== -1) {
+      return json({ ok: true, already: true });
+    }
 
     if (rows >= MAX_ROWS || !takeWriteSlot()) {
       return json({ ok: false, error: "busy" });
