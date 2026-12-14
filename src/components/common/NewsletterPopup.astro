@@ -205,7 +205,7 @@ const latest = newsletters[0];
     // Close shortly after a successful signup from the popup, so the
     // success message is readable first.
     document.addEventListener(SUBSCRIBED_EVENT, () => {
-      if (isOpen()) window.setTimeout(close, 1800);
+      if (isOpen()) window.setTimeout(close, 3000);
     });
 
     if (!hasSeen() && !isSubscribed()) {

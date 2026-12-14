@@ -1,8 +1,9 @@
 ---
 // One newsletter signup form. The submit logic lives in
-// src/scripts/newsletter.ts and binds to every form on the page.
-// Set PUBLIC_NEWSLETTER_ENDPOINT to connect it to a backend or mailing list
-// API (expects POST JSON: { email }).
+// src/scripts/newsletter.ts and binds to every form on the page. Signups are
+// saved to the Google Sheet set in src/lib/newsletterConfig.ts.
+import { newsletterConfig } from "../../lib/newsletterConfig";
+
 interface Props {
   id: string; // unique per page, used for the input id
   theme?: "dark" | "light";
@@ -17,7 +18,6 @@ const {
   class: className = "",
   rowClass = "sm:flex-row",
 } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT ?? "";
 const dark = theme === "dark";
 ---
 
@@ -25,7 +25,7 @@ const dark = theme === "dark";
   <form
     class:list={["flex flex-col gap-2.5", rowClass]}
     data-newsletter-form
-    data-endpoint={endpoint}
+    data-endpoint={newsletterConfig.sheetEndpoint}
   >
     <label for={id} class="sr-only">Email address</label>
     <input
@@ -54,6 +54,49 @@ const dark = theme === "dark";
       Subscribe
     </button>
   </form>
+
+  <div
+    data-newsletter-success
+    tabindex="-1"
+    class:list={[
+      "hidden items-center gap-3 rounded-xl border px-4 py-3 focus:outline-none",
+      dark
+        ? "border-[#68D391]/40 bg-[#68D391]/10 text-white"
+        : "border-[#1F8A4C]/30 bg-[#1F8A4C]/10 text-black",
+    ]}
+  >
+    <span
+      aria-hidden="true"
+      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1F8A4C] text-white"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span>
+    <div>
+      <p class="font-header text-base font-bold lg:text-lg">
+        You're subscribed!
+      </p>
+      <p
+        class:list={[
+          "text-sm",
+          dark ? "text-white/80" : "text-black/70",
+        ]}
+      >
+        Thanks for joining. Bitshala Monthly will land in your inbox.
+      </p>
+    </div>
+  </div>
+
   <p
     data-newsletter-status
     role="status"

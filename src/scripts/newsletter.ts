@@ -1,7 +1,8 @@
 // Shared newsletter signup for every [data-newsletter-form] on the page
-// (footer, home calendar block, first-visit popup). Each form posts
-// { email } as JSON to its data-endpoint and writes feedback into the
-// [data-newsletter-status] element inside the same [data-newsletter] wrapper.
+// (home calendar block, first-visit popup). Each form posts the email to the
+// Google Sheet web app in data-endpoint (scripts/newsletter-sheet.gs), then
+// swaps itself for the [data-newsletter-success] panel in the same
+// [data-newsletter] wrapper.
 
 export const SUBSCRIBED_KEY = "bitshala-newsletter-subscribed";
 export const SUBSCRIBED_EVENT = "bitshala:newsletter-subscribed";
@@ -38,6 +39,9 @@ const bindForm = (form: HTMLFormElement) => {
   const status = wrapper?.querySelector<HTMLElement>(
     "[data-newsletter-status]",
   );
+  const success = wrapper?.querySelector<HTMLElement>(
+    "[data-newsletter-success]",
+  );
   const input = form.querySelector<HTMLInputElement>('input[name="email"]');
   const button = form.querySelector<HTMLButtonElement>(
     'button[type="submit"]',
@@ -70,22 +74,24 @@ const bindForm = (form: HTMLFormElement) => {
     setStatus(status, "", "info");
 
     try {
-      const res = await fetch(endpoint, {
+      // Apps Script web apps send no CORS headers, so the response is
+      // opaque: a resolved fetch means the request reached Google, which is
+      // all the browser lets us see.
+      await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ email }),
+        mode: "no-cors",
+        body: new URLSearchParams({ email, page: location.pathname }),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       form.reset();
-      setStatus(
-        status,
-        "Subscribed. Watch your inbox for the next issue.",
-        "success",
-      );
+      setStatus(status, "", "info");
+      if (success) {
+        form.classList.add("hidden");
+        success.classList.replace("hidden", "flex");
+        success.focus({ preventScroll: true });
+      } else {
+        setStatus(status, "You're subscribed! Thanks for joining.", "success");
+      }
       markSubscribed();
     } catch {
       setStatus(status, "Could not subscribe right now. Try again later.", "error");
