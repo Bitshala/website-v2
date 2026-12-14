@@ -71,6 +71,7 @@ const latest = newsletters[0];
         <button
           type="button"
           data-newsletter-popup-close
+          data-newsletter-popup-dismiss
           class="text-black/60 underline-offset-4 hover:text-black hover:underline"
         >
           No thanks
@@ -93,6 +94,7 @@ const latest = newsletters[0];
 <script>
   import {
     SUBSCRIBED_EVENT,
+    isSubmitting,
     isSubscribed,
   } from "../../scripts/newsletter";
 
@@ -206,7 +208,11 @@ const latest = newsletters[0];
       hide();
       closing = false;
     }, 300);
-    lastFocused?.focus?.({ preventScroll: true });
+    // Only return focus to something still on screen (the form that had it
+    // may have been swapped for its success panel meanwhile).
+    if (lastFocused?.isConnected && lastFocused.getClientRects().length > 0) {
+      lastFocused.focus({ preventScroll: true });
+    }
   }
 
   if (popup) {
@@ -219,16 +225,30 @@ const latest = newsletters[0];
       if (event.target === popup) close();
     });
 
-    // Close shortly after a successful signup from the popup, so the
-    // success message is readable first.
+    // After a signup the popup stays open (no timer, so people can read the
+    // message at their own pace); "No thanks" becomes "Close".
     document.addEventListener(SUBSCRIBED_EVENT, () => {
-      if (isOpen()) window.setTimeout(close, 3000);
+      const dismiss = popup.querySelector("[data-newsletter-popup-dismiss]");
+      if (dismiss) dismiss.textContent = "Close";
     });
 
+    // Don't interrupt someone who is typing in, or waiting on, another
+    // newsletter form: try again a bit later instead.
+    const busyWithAnotherForm = () =>
+      isSubmitting() ||
+      !!document.activeElement?.closest("[data-newsletter]");
+
+    const tryOpen = () => {
+      if (isSubscribed() || hasSeen()) return;
+      if (busyWithAnotherForm()) {
+        window.setTimeout(tryOpen, OPEN_DELAY_MS);
+        return;
+      }
+      open();
+    };
+
     if (!hasSeen() && !isSubscribed()) {
-      window.setTimeout(() => {
-        if (!isSubscribed()) open();
-      }, OPEN_DELAY_MS);
+      window.setTimeout(tryOpen, OPEN_DELAY_MS);
     }
   }
 </script>
