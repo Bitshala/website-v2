@@ -2,6 +2,7 @@
 import Footer from "../components/common/Footer.astro";
 import Header from "../components/common/Header.astro";
 import Navbar from "../components/common/Navbar.astro";
+import NewsletterPopup from "../components/common/NewsletterPopup.astro";
 interface Props {
   title: string;
   headerProps: any;
@@ -167,6 +168,7 @@ const preloadImage =
     }
 
     <Footer />
+    <NewsletterPopup />
   </body>
   <style>
     @font-face {

@@ -1,0 +1,209 @@
+---
+// Full-page newsletter signup shown once to first-time visitors. It opens a
+// few seconds after the page loads, never again once it has been shown or
+// the visitor has subscribed from any form on the site.
+import NewsletterForm from "./NewsletterForm.astro";
+import { newsletters } from "../../lib/newsletters";
+
+const latest = newsletters[0];
+---
+
+<div
+  data-newsletter-popup
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="newsletter-popup-title"
+  aria-describedby="newsletter-popup-desc"
+  hidden
+  class="fixed inset-0 z-[100] flex items-end justify-center bg-[#000]/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-6"
+>
+  <div
+    data-newsletter-popup-panel
+    class="relative flex max-h-full w-full max-w-4xl translate-y-6 flex-col overflow-y-auto rounded-t-3xl bg-white shadow-2xl transition-transform duration-300 sm:rounded-3xl lg:flex-row"
+  >
+    <button
+      type="button"
+      data-newsletter-popup-close
+      aria-label="Close newsletter signup"
+      class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-lg text-black transition-colors hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+    >
+      ✕
+    </button>
+
+    {
+      latest && (
+        <div class="relative hidden shrink-0 lg:block lg:w-5/12">
+          <img
+            src={latest.cover}
+            alt={latest.coverAlt}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#000]/80 to-transparent p-6 pt-16 text-white">
+            <p class="font-header text-xs uppercase tracking-widest text-orange">
+              Latest issue
+            </p>
+            <p class="mt-1 font-header text-lg">{latest.title}</p>
+            <p class="text-sm text-white/80">{latest.edition}</p>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="flex flex-1 flex-col justify-center gap-5 p-6 pt-14 sm:p-10 sm:pt-12">
+      <p class="font-header text-sm uppercase tracking-widest text-orange">
+        Bitshala Monthly
+      </p>
+      <h2
+        id="newsletter-popup-title"
+        class="font-header text-3xl leading-tight text-black lg:text-4xl"
+      >
+        Subscribe to our <span class="text-orange">newsletter</span>
+      </h2>
+      <p id="newsletter-popup-desc" class="text-base text-black/70 lg:text-lg">
+        New cohorts, fellowships, BOSS, meetups and club sessions, plus what the
+        community shipped. Once a month, straight to your inbox.
+      </p>
+
+      <NewsletterForm id="popup-newsletter-email" theme="light" />
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <button
+          type="button"
+          data-newsletter-popup-close
+          class="text-black/60 underline-offset-4 hover:text-black hover:underline"
+        >
+          No thanks
+        </button>
+        {
+          latest && (
+            <a
+              href={`/blogs/${latest.slug}`}
+              class="font-bold text-orange underline-offset-4 hover:underline"
+            >
+              Read the latest issue →
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    SUBSCRIBED_EVENT,
+    isSubscribed,
+  } from "../../scripts/newsletter";
+
+  const SEEN_KEY = "bitshala-newsletter-popup-seen";
+  const OPEN_DELAY_MS = 4000;
+
+  const popup = document.querySelector<HTMLElement>(
+    "[data-newsletter-popup]",
+  );
+  const panel = popup?.querySelector<HTMLElement>(
+    "[data-newsletter-popup-panel]",
+  );
+  const emailInput = document.getElementById(
+    "popup-newsletter-email",
+  ) as HTMLInputElement | null;
+
+  const hasSeen = () => {
+    try {
+      return localStorage.getItem(SEEN_KEY) === "1";
+    } catch {
+      // No storage (private mode etc.): don't nag on every page view.
+      return true;
+    }
+  };
+
+  const markSeen = () => {
+    try {
+      localStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      // Ignore storage errors in restricted contexts.
+    }
+  };
+
+  let lastFocused: HTMLElement | null = null;
+  let closeTimer: number | undefined;
+
+  const focusables = () =>
+    Array.from(
+      popup?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled])',
+      ) ?? [],
+    );
+
+  const onKeydown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") {
+      close();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = focusables();
+    if (items.length === 0) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  const open = () => {
+    if (!popup || !panel) return;
+    markSeen();
+    lastFocused = document.activeElement as HTMLElement | null;
+    popup.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    // Next frame so the fade/slide transition runs.
+    requestAnimationFrame(() => {
+      popup.classList.remove("opacity-0");
+      panel.classList.remove("translate-y-6");
+    });
+    document.addEventListener("keydown", onKeydown);
+    window.setTimeout(() => emailInput?.focus({ preventScroll: true }), 50);
+  };
+
+  function close() {
+    if (!popup || !panel || popup.hidden) return;
+    popup.classList.add("opacity-0");
+    panel.classList.add("translate-y-6");
+    document.removeEventListener("keydown", onKeydown);
+    document.documentElement.style.overflow = "";
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      popup.hidden = true;
+    }, 300);
+    lastFocused?.focus?.({ preventScroll: true });
+  }
+
+  if (popup) {
+    popup
+      .querySelectorAll("[data-newsletter-popup-close]")
+      .forEach((btn) => btn.addEventListener("click", close));
+
+    // Click on the dimmed backdrop closes it.
+    popup.addEventListener("click", (event) => {
+      if (event.target === popup) close();
+    });
+
+    // Close shortly after a successful signup from the popup, so the
+    // success message is readable first.
+    document.addEventListener(SUBSCRIBED_EVENT, () => {
+      if (!popup.hidden) window.setTimeout(close, 1800);
+    });
+
+    if (!hasSeen() && !isSubscribed()) {
+      window.setTimeout(() => {
+        if (!isSubscribed()) open();
+      }, OPEN_DELAY_MS);
+    }
+  }
+</script>
