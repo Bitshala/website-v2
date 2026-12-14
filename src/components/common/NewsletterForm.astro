@@ -45,15 +45,18 @@ const dark = theme === "dark";
       ]}
     />
     <!-- Honeypot: hidden from people and screen readers; bots that fill
-         every field get dropped by the sheet script. -->
+         every field get dropped by the sheet script. The name avoids words
+         like "website" that browsers and password managers autofill. -->
     <div aria-hidden="true" class="sr-only">
-      <label for={`${id}-website`}>Website</label>
+      <label for={`${id}-hp`}>Leave this empty</label>
       <input
-        id={`${id}-website`}
-        name="website"
+        id={`${id}-hp`}
+        name="hp_ref"
         type="text"
         tabindex="-1"
         autocomplete="off"
+        data-1p-ignore
+        data-lpignore="true"
       />
     </div>
     <button
@@ -71,7 +74,6 @@ const dark = theme === "dark";
 
   <div
     data-newsletter-success
-    role="status"
     tabindex="-1"
     class:list={[
       "hidden items-center gap-3 rounded-xl border px-4 py-3 focus:outline-none",

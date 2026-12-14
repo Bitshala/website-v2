@@ -88,8 +88,9 @@ const bindForm = (form: HTMLFormElement) => {
     button.textContent = "Subscribing...";
     setStatus(status, "", "info");
 
+    // Sent to the sheet script as "website" (its honeypot parameter).
     const honeypot =
-      form.querySelector<HTMLInputElement>('input[name="website"]')?.value ??
+      form.querySelector<HTMLInputElement>('input[name="hp_ref"]')?.value ??
       "";
 
     const controller = new AbortController();
@@ -123,10 +124,11 @@ const bindForm = (form: HTMLFormElement) => {
       }
 
       form.reset();
-      setStatus(status, "", "info");
-      if (!showSuccess(form, true)) {
-        setStatus(status, "You're subscribed! Thanks for joining.", "success");
-      }
+      // The always-present status region announces the result to screen
+      // readers; when the visible success panel shows, keep it sr-only so
+      // the message isn't shown twice.
+      setStatus(status, "You're subscribed! Thanks for joining.", "success");
+      if (showSuccess(form, true)) status.classList.add("sr-only");
       markSubscribed();
     } catch {
       setStatus(status, "Could not subscribe right now. Try again later.", "error");
