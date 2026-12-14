@@ -1,0 +1,74 @@
+---
+// One newsletter signup form. The submit logic lives in
+// src/scripts/newsletter.ts and binds to every form on the page.
+// Set PUBLIC_NEWSLETTER_ENDPOINT to connect it to a backend or mailing list
+// API (expects POST JSON: { email }).
+interface Props {
+  id: string; // unique per page, used for the input id
+  theme?: "dark" | "light";
+  class?: string;
+  // Breakpoint classes for when input and button sit side by side.
+  rowClass?: string;
+}
+
+const {
+  id,
+  theme = "light",
+  class: className = "",
+  rowClass = "sm:flex-row",
+} = Astro.props;
+const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT ?? "";
+const dark = theme === "dark";
+---
+
+<div data-newsletter class={className}>
+  <form
+    class:list={["flex flex-col gap-2.5", rowClass]}
+    data-newsletter-form
+    data-endpoint={endpoint}
+  >
+    <label for={id} class="sr-only">Email address</label>
+    <input
+      id={id}
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="Enter your email"
+      class:list={[
+        "min-w-0 flex-1 rounded-xl border px-4 py-3 text-sm focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/40 lg:text-base",
+        dark
+          ? "border-white/20 bg-white/10 text-white placeholder:text-white/50"
+          : "border-black/15 bg-white text-black placeholder:text-black/40",
+      ]}
+    />
+    <button
+      type="submit"
+      class:list={[
+        "whitespace-nowrap rounded-xl bg-orange px-5 py-3 font-header text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60 lg:text-base",
+        dark
+          ? "text-[#000] hover:bg-white"
+          : "text-white hover:bg-black",
+      ]}
+    >
+      Subscribe
+    </button>
+  </form>
+  <p
+    data-newsletter-status
+    role="status"
+    aria-live="polite"
+    class:list={[
+      "mt-2 min-h-[1.25rem] text-sm",
+      dark
+        ? "data-[tone=success]:text-[#68D391] data-[tone=error]:text-[#FF8A8A] data-[tone=info]:text-orange"
+        : "data-[tone=success]:text-[#1F8A4C] data-[tone=error]:text-[#C53030] data-[tone=info]:text-black/70",
+    ]}
+  >
+  </p>
+</div>
+
+<script>
+  import { initNewsletterForms } from "../../scripts/newsletter";
+  initNewsletterForms();
+</script>

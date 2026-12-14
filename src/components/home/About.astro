@@ -1,4 +1,5 @@
 ---
+import NewsletterForm from "../common/NewsletterForm.astro";
 const trustedList = [
   {
     link: "/home/hrf.svg",
@@ -168,6 +169,21 @@ const colabList = [
             </svg>
             Subscribe via iCal
           </a>
+        </div>
+
+        <div class="mt-8 border-t border-black/10 pt-6 text-left">
+          <h2 class="font-header text-lg lg:text-2xl">
+            Subscribe to our <span class="text-orange">newsletter</span>
+          </h2>
+          <p class="mt-2 text-sm text-black text-opacity-70 lg:text-base">
+            Bitshala Monthly: new cohorts, fellowships, meetups and what the
+            community shipped, once a month in your inbox.
+          </p>
+          <NewsletterForm
+            id="calendar-newsletter-email"
+            class="mt-4"
+            rowClass="sm:flex-row lg:flex-col xl:flex-row"
+          />
         </div>
       </div>
       <div class="mt-6 w-full overflow-hidden rounded-2xl border-2 border-orange lg:mt-0 lg:w-2/3">
