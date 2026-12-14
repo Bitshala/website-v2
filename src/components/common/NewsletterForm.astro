@@ -74,7 +74,10 @@ const dark = theme === "dark";
 
   <div
     data-newsletter-success
+    role="group"
     tabindex="-1"
+    aria-labelledby={`${id}-success-title`}
+    aria-describedby={`${id}-success-body`}
     class:list={[
       "hidden items-center gap-3 rounded-xl border px-4 py-3 focus:outline-none",
       dark
@@ -100,10 +103,16 @@ const dark = theme === "dark";
       </svg>
     </span>
     <div>
-      <p class="font-header text-base font-bold lg:text-lg">
+      <p
+        id={`${id}-success-title`}
+        data-newsletter-success-title
+        class="font-header text-base font-bold lg:text-lg"
+      >
         You're subscribed!
       </p>
       <p
+        id={`${id}-success-body`}
+        data-newsletter-success-body
         class:list={[
           "text-sm",
           dark ? "text-white/80" : "text-black/70",
@@ -111,6 +120,16 @@ const dark = theme === "dark";
       >
         Thanks for joining. Bitshala Monthly will land in your inbox.
       </p>
+      <button
+        type="button"
+        data-newsletter-reset
+        class:list={[
+          "mt-1 text-sm font-bold underline underline-offset-4 hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange",
+          dark ? "text-white" : "text-black",
+        ]}
+      >
+        Subscribe a different email
+      </button>
     </div>
   </div>
 

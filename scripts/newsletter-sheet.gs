@@ -5,6 +5,10 @@
  * becomes a row (Timestamp, Email, Page) in the "Subscribers" tab of the
  * spreadsheet this script is attached to. Repeat emails are ignored.
  *
+ * Privacy: the reply is the same whether or not an email is already on the
+ * list, and the rate limit is checked before the sheet is read, so this
+ * public endpoint can't be used to find out who is subscribed.
+ *
  * Deployed as the Apps Script project "Bitshala Newsletter Signups", attached
  * to the "Bitshala Newsletter Subscribers" Google Sheet, as a Web app
  * (Execute as: Me, Who has access: Anyone). Its /exec URL is in
@@ -17,8 +21,9 @@
  */
 
 const SHEET_NAME = "Subscribers";
-// Spam guard: at most this many new rows per window, across all visitors.
-const MAX_WRITES_PER_WINDOW = 60;
+// Spam guard: at most this many valid requests per window, across all
+// visitors, counted before the sheet is read.
+const MAX_REQUESTS_PER_WINDOW = 100;
 const WINDOW_SECONDS = 600;
 // Hard cap on rows, so a flood can't grow the sheet without limit.
 const MAX_ROWS = 50000;
@@ -37,6 +42,8 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return json({ ok: false, error: "busy" });
   try {
+    if (!takeRequestSlot()) return json({ ok: false, error: "busy" });
+
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) {
@@ -45,18 +52,17 @@ function doPost(e) {
     }
 
     const rows = sheet.getLastRow() - 1;
+    if (rows >= MAX_ROWS) return json({ ok: false, error: "busy" });
+
     const existing = rows > 0
       ? sheet
           .getRange(2, 2, rows, 1)
           .getValues()
           .map((r) => String(r[0]).trim().toLowerCase())
       : [];
-    if (existing.indexOf(email) !== -1) return json({ ok: true });
-
-    if (rows >= MAX_ROWS || !takeWriteSlot()) {
-      return json({ ok: false, error: "busy" });
+    if (existing.indexOf(email) === -1) {
+      sheet.appendRow([new Date(), email, page]);
     }
-    sheet.appendRow([new Date(), email, page]);
   } finally {
     lock.releaseLock();
   }
@@ -79,12 +85,12 @@ function cleanPage(value) {
   return /^\/[A-Za-z0-9\/._~%-]*$/.test(page) ? page : "";
 }
 
-// Counts new rows in the current time window. Called while holding the lock.
-function takeWriteSlot() {
+// Counts requests in the current time window. Called while holding the lock.
+function takeRequestSlot() {
   const cache = CacheService.getScriptCache();
   const key = "writes-" + Math.floor(Date.now() / 1000 / WINDOW_SECONDS);
   const used = Number(cache.get(key) || 0);
-  if (used >= MAX_WRITES_PER_WINDOW) return false;
+  if (used >= MAX_REQUESTS_PER_WINDOW) return false;
   cache.put(key, String(used + 1), WINDOW_SECONDS * 2);
   return true;
 }
