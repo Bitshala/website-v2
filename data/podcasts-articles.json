@@ -1,9 +1,19 @@
 {
-  "updatedAt": "2026-12-26T05:35:24.042Z",
+  "updatedAt": "2026-12-27T05:26:49.873Z",
   "username": "bitshala_org",
   "userId": "1605182892161699840",
-  "sinceId": "2136665810257031589",
+  "sinceId": "2137038412788207701",
   "items": [
+    {
+      "id": "2137038412788207701",
+      "date": "2026-12-27T04:10:36.000Z",
+      "postUrl": "https://x.com/bitshala_org/status/2137038412788207701",
+      "type": "article",
+      "title": "Building a marketplace on Nostr and Bitcoin",
+      "text": "Hey everyone, I’m Gautam Manchandani! I’m a full-stack developer from India and a Bitshala Dev Fellow. In this article, we’ll follow a bag of coffee through Shopstr, from a customer’s first question",
+      "thumbnail": "https://pbs.twimg.com/media/HahDNHjbAAAnqsg.jpg",
+      "articleUrl": "https://x.com/bitshala_org/status/2137038412788207701"
+    },
     {
       "id": "2123632214948856135",
       "date": "2026-11-20T04:19:09.000Z",
