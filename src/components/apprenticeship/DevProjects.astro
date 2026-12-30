@@ -1,5 +1,7 @@
 ---
-import { devProjects, FEATURED_COUNT } from "../../lib/devProjects";
+import { devProjects, PROJECTS_PER_PAGE } from "../../lib/devProjects";
+
+const pageCount = Math.ceil(devProjects.length / PROJECTS_PER_PAGE);
 
 const host = (url: string) =>
   url.includes("github.com") ? "GitHub" : url.includes("gitlab.com") ? "GitLab" : "source code";
@@ -56,7 +58,7 @@ const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
             devProjects.map((item, index) => (
               <tr
                 class="transition-colors hover:bg-peach/65"
-                data-extra-project={index >= FEATURED_COUNT ? "" : undefined}
+                data-project-page={Math.floor(index / PROJECTS_PER_PAGE) + 1}
               >
                 <td class="whitespace-nowrap px-5 py-3.5">
                   <a
@@ -159,16 +161,38 @@ const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
       </table>
     </div>
 
-    <!-- Every row is in the HTML; the script collapses the extras, so the
+    <!-- Every row is in the HTML and the script pages through them, so the
          full list still shows without JavaScript. -->
-    <button
-      type="button"
+    <nav
       hidden
-      data-show-projects
-      class="w-full border-t border-black/10 px-5 py-4 font-header text-base font-bold text-[#000] transition-colors hover:bg-peach"
+      data-project-pagination
+      aria-label="Projects pages"
+      class="border-t border-black/10 px-5 py-4 font-header text-sm font-bold text-[#000]"
     >
-      Show all {devProjects.length} projects
-    </button>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="m-0" data-page-status aria-live="polite"></p>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-page-prev class="page-button">
+            Previous
+          </button>
+          {
+            Array.from({ length: pageCount }, (_, i) => (
+              <button
+                type="button"
+                data-page-number={i + 1}
+                aria-label={`Page ${i + 1}`}
+                class="page-button page-number"
+              >
+                {i + 1}
+              </button>
+            ))
+          }
+          <button type="button" data-page-next class="page-button">
+            Next
+          </button>
+        </div>
+      </div>
+    </nav>
 
     <div
       class="flex flex-wrap items-center justify-between gap-4 border-t-2 border-orange bg-peach px-5 py-4"
@@ -189,22 +213,80 @@ const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
   </div>
 </section>
 
-<script>
-  const button = document.querySelector<HTMLButtonElement>(
-    "[data-show-projects]",
-  );
-  const extras = document.querySelectorAll<HTMLElement>(
-    "[data-extra-project]",
-  );
+<style>
+  .page-button {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+  }
+  .page-button:hover:not(:disabled) {
+    background: #ffdec7;
+  }
+  .page-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .page-button[aria-current="page"],
+  .page-button[aria-current="page"]:hover {
+    background: #000;
+    color: #fff;
+  }
+  /* Phones get Previous / Next and the "1–10 of 77" status only. */
+  @media (max-width: 767px) {
+    .page-number {
+      display: none;
+    }
+  }
+</style>
 
-  if (button && extras.length > 0) {
-    extras.forEach((row) => (row.hidden = true));
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      extras.forEach((row) => (row.hidden = false));
-      button.hidden = true;
-      // Keep keyboard users at the first newly revealed project.
-      extras[0].querySelector("a")?.focus({ preventScroll: true });
-    });
+<script>
+  const nav = document.querySelector<HTMLElement>(
+    "[data-project-pagination]",
+  );
+  const rows = [
+    ...document.querySelectorAll<HTMLElement>("[data-project-page]"),
+  ];
+
+  if (nav && rows.length > 0) {
+    const status = nav.querySelector<HTMLElement>("[data-page-status]")!;
+    const prev = nav.querySelector<HTMLButtonElement>("[data-page-prev]")!;
+    const next = nav.querySelector<HTMLButtonElement>("[data-page-next]")!;
+    const numbers = [
+      ...nav.querySelectorAll<HTMLButtonElement>("[data-page-number]"),
+    ];
+    let current = 1;
+
+    const render = () => {
+      const shown: number[] = [];
+      rows.forEach((row, index) => {
+        row.hidden = Number(row.dataset.projectPage) !== current;
+        if (!row.hidden) shown.push(index + 1);
+      });
+      status.textContent = `${shown[0]}–${shown[shown.length - 1]} of ${rows.length} projects`;
+      prev.disabled = current === 1;
+      next.disabled = current === numbers.length;
+      numbers.forEach((button, index) => {
+        if (index + 1 === current) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    };
+
+    const goTo = (page: number) => {
+      current = Math.min(Math.max(page, 1), numbers.length);
+      render();
+      // Start each page from its first row.
+      document.getElementById("projects")?.scrollIntoView();
+    };
+
+    prev.addEventListener("click", () => goTo(current - 1));
+    next.addEventListener("click", () => goTo(current + 1));
+    numbers.forEach((button, index) =>
+      button.addEventListener("click", () => goTo(index + 1)),
+    );
+
+    render();
+    nav.hidden = false;
   }
 </script>

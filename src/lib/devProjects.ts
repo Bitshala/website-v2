@@ -1,6 +1,7 @@
 // Projects listed on /fellowship. Based on the "Bitcoin Projects DB" Google
 // Sheet (types Project and Product with a public repository), plus libraries
-// Bitshala fellows have worked on. The first FEATURED_COUNT show by default.
+// Bitshala fellows have worked on. The table shows
+// PROJECTS_PER_PAGE at a time, in this order.
 export interface DevProject {
   name: string;
   desc: string;
@@ -11,7 +12,7 @@ export interface DevProject {
   logo?: string;
 }
 
-export const FEATURED_COUNT = 16;
+export const PROJECTS_PER_PAGE = 10;
 
 const logo = (file: string) => `/apprenticeship/${file}`;
 
