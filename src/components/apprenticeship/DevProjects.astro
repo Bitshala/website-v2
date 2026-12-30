@@ -32,17 +32,17 @@ const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
   <div
     class="overflow-hidden rounded-2xl border border-black/15 bg-white"
   >
-    <div class="overflow-x-auto">
-      <table class="w-full min-w-[720px] border-collapse text-left">
+    <div class="overflow-x-auto" data-project-table>
+      <table class="w-full min-w-[880px] table-fixed border-collapse text-left">
         <thead>
           <tr class="bg-black font-header text-xs uppercase tracking-wider text-white">
-            <th scope="col" class="px-5 py-3.5 font-semibold">
+            <th scope="col" class="w-[285px] px-5 py-3.5 font-semibold">
               Project
             </th>
             <th scope="col" class="px-5 py-3.5 font-semibold">
               Description
             </th>
-            <th scope="col" class="px-5 py-3.5 font-semibold">
+            <th scope="col" class="w-[195px] px-5 py-3.5 font-semibold">
               Language
             </th>
             <th
@@ -258,12 +258,17 @@ const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
     ];
     let current = 1;
 
-    const render = () => {
+    const showRows = () => {
       const shown: number[] = [];
       rows.forEach((row, index) => {
         row.hidden = Number(row.dataset.projectPage) !== current;
         if (!row.hidden) shown.push(index + 1);
       });
+      return shown;
+    };
+
+    const render = () => {
+      const shown = showRows();
       status.textContent = `${shown[0]}–${shown[shown.length - 1]} of ${rows.length} projects`;
       prev.disabled = current === 1;
       next.disabled = current === numbers.length;
@@ -276,8 +281,6 @@ const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
     const goTo = (page: number) => {
       current = Math.min(Math.max(page, 1), numbers.length);
       render();
-      // Start each page from its first row.
-      document.getElementById("projects")?.scrollIntoView();
     };
 
     prev.addEventListener("click", () => goTo(current - 1));
@@ -286,7 +289,35 @@ const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
       button.addEventListener("click", () => goTo(index + 1)),
     );
 
+    // Reserve the tallest page's height so the pagination, and everything
+    // below it, stays put when the page changes.
+    const wrapper = document.querySelector<HTMLElement>(
+      "[data-project-table]",
+    )!;
+    const table = wrapper.querySelector("table")!;
+    const reserveHeight = () => {
+      const page = current;
+      let tallest = 0;
+      for (current = 1; current <= numbers.length; current++) {
+        showRows();
+        tallest = Math.max(tallest, table.offsetHeight);
+      }
+      current = page;
+      showRows();
+      const scrollbar = wrapper.offsetHeight - wrapper.clientHeight;
+      wrapper.style.minHeight = `${tallest + scrollbar}px`;
+    };
+
     render();
     nav.hidden = false;
+    reserveHeight();
+    document.fonts.ready.then(reserveHeight);
+
+    let width = wrapper.clientWidth;
+    window.addEventListener("resize", () => {
+      if (wrapper.clientWidth === width) return;
+      width = wrapper.clientWidth;
+      reserveHeight();
+    });
   }
 </script>
