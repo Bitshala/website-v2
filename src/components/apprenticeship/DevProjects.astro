@@ -1,129 +1,9 @@
 ---
-const list = [
-  {
-    logo: "/apprenticeship/bitlogo.webp",
-    github:
-      "https://github.com/Bitshala-Incubator/silent-pay",
-    discord: "https://discord.gg/yHkd8bKRDU",
-    name: "Silent-Payment Library",
-    desc: "A TypeScript wallet library implementing all the silent-payment primitives.",
-    skills: ["TypeScript"],
-  },
-  {
-    logo: "/apprenticeship/bitlogo.webp",
-    github:
-      "https://github.com/Bitshala-Incubator/silent-pay-indexer",
-    discord: "https://discord.gg/yHkd8bKRDU",
-    name: "Silent Payment Indexer",
-    desc: "A TypeScript project to build various mechanisms of fetching the SP indexes.",
-    skills: ["TypeScript"],
-  },
-  {
-    logo: "/apprenticeship/bitlogo.webp",
-    github:
-      "https://github.com/Bitshala-Incubator/rust-coinselect",
-    discord: "https://discord.gg/6AMHcGdDga",
-    name: "Coinselection",
-    desc: "A Rust library bringing Bitcoin Core's coinselection algorithms to the wallet development world. A crucial missing piece of Bitcoin wallet infrastructure.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/yinyang.webp",
-    github:
-      "https://github.com/utxo-teleport/teleport-transactions",
-    discord: "https://discord.gg/ZfVxdYRPkt",
-    name: "Coinswap",
-    desc: "Functioning, minimal-viable binaries and libraries to perform a trustless, p2p Maxwell-Belcher Coinswap Protocol.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/bitcoin_core.png",
-    github: "https://github.com/bitcoin/bitcoin",
-    discord: "https://discord.gg/bDzA7Ae32m",
-    name: "Bitcoin Core",
-    desc: "The reference implementation of the Bitcoin protocol.",
-    skills: ["C++"],
-  },
-  {
-    logo: "/apprenticeship/ldk.png",
-    github:
-      "https://github.com/lightningdevkit/rust-lightning",
-    name: "Lightning Development Kit",
-    desc: "A complete Lightning implementation packaged as an SDK.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/lnd.png",
-    github: "https://github.com/lightningnetwork/lnd",
-    name: "Lightning Network Daemon",
-    desc: "A Golang implementation and the most widely run full node on the Lightning Network.",
-    skills: ["Go"],
-  },
-  {
-    logo: "/apprenticeship/core-lightning.png",
-    github: "https://github.com/ElementsProject/lightning",
-    name: "Core Lightning",
-    desc: "A lightweight, highly customizable and standard compliant implementation of the Lightning protocol written in C.",
-    skills: ["C"],
-  },
-  {
-    logo: "/apprenticeship/eclair.png",
-    github: "https://github.com/ACINQ/eclair",
-    name: "Eclair",
-    desc: "A Scala implementation of the Lightning Network, focusing on the mobile use case.",
-    skills: ["Scala"],
-  },
-  {
-    logo: "/apprenticeship/bdk.png",
-    github: "https://github.com/bitcoindevkit/bdk",
-    name: "Bitcoin Development Kit",
-    desc: "Seamlessly build cross-platform wallets.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/secp256k1.png",
-    github: "https://github.com/bitcoin-core/secp256k1",
-    name: "Libsecp256k1",
-    desc: "Optimized C library for elliptic curve operations on secp256k1.",
-    skills: ["C"],
-  },
-  {
-    logo: "/apprenticeship/vls.png",
-    github:
-      "https://github.com/lightning-signer/validating-lightning-signer",
-    name: "Validating Lightning Signer",
-    desc: "Improve your Lightning node security by protecting your keys separately.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/btc-pay.png",
-    github: "https://github.com/btcpayserver/btcpayserver",
-    name: "BTCPay Server",
-    desc: "Free, open-source and self-hosted Bitcoin payment processor.",
-    skills: ["C#"],
-  },
-  {
-    logo: "/apprenticeship/fedimint.png",
-    github: "https://github.com/fedimint/fedimint",
-    name: "Fedimint",
-    desc: "A modular protocol to custody and transact bitcoin in a community context.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/stratum.png",
-    github: "https://github.com/stratum-mining/stratum",
-    name: "Stratum V2",
-    desc: "The next generation protocol for pooled mining.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/rust-btc.png",
-    github: "https://github.com/rust-bitcoin/rust-bitcoin",
-    name: "Rust Bitcoin Library",
-    desc: "A series of projects to implement various Bitcoin protocols in Rust.",
-    skills: ["Rust"],
-  },
-];
+import { devProjects, FEATURED_COUNT } from "../../lib/devProjects";
+
+const host = (url: string) =>
+  url.includes("github.com") ? "GitHub" : url.includes("gitlab.com") ? "GitLab" : "source code";
+const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
 ---
 
 <section
@@ -141,9 +21,9 @@ const list = [
     <p
       class="m-0 max-w-[65ch] text-base leading-relaxed text-black/80 lg:text-lg"
     >
-      Are you ready to build? Here are some of the projects
-      where Bitshala Fellows have contributed before and
-      where new contributors are always welcome.
+      Are you ready to build? Here are open-source projects in
+      the Bitcoin ecosystem that you could contribute to as a
+      Bitshala Fellow.
     </p>
   </div>
 
@@ -173,15 +53,19 @@ const list = [
         </thead>
         <tbody class="divide-y divide-black/10 text-sm md:text-[15px]">
           {
-            list.map((item) => (
-              <tr class="transition-colors hover:bg-peach/65">
+            devProjects.map((item, index) => (
+              <tr
+                class="transition-colors hover:bg-peach/65"
+                data-extra-project={index >= FEATURED_COUNT ? "" : undefined}
+              >
                 <td class="whitespace-nowrap px-5 py-3.5">
                   <a
-                    href={item.github}
+                    href={item.repo}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="flex items-center gap-3 font-header text-base font-bold text-[#000] transition-colors hover:text-orange"
                   >
+                    {item.logo ? (
                     <img
                       loading="lazy"
                       decoding="async"
@@ -191,6 +75,14 @@ const list = [
                       height="32"
                       class="h-8 w-8 shrink-0 rounded-full object-contain"
                     />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-darkPeach text-sm uppercase"
+                      >
+                        {item.name[0]}
+                      </span>
+                    )}
                     <span>{item.name}</span>
                   </a>
                 </td>
@@ -209,10 +101,10 @@ const list = [
                 <td class="w-[120px] whitespace-nowrap px-5 py-3.5">
                   <div class="flex items-center justify-end gap-2">
                     <a
-                      href={item.github}
+                      href={item.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${item.name} GitHub`}
+                      aria-label={`${item.name} on ${host(item.repo)}`}
                       class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-peach transition-colors hover:bg-darkPeach"
                     >
                       <img
@@ -225,14 +117,15 @@ const list = [
                         class="h-5 w-5 shrink-0 object-contain"
                       />
                     </a>
-                    {item.discord && (
+                    {item.community && (
                       <a
-                        href={item.discord}
+                        href={item.community}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${item.name} Discord`}
+                        aria-label={`${item.name} ${isDiscord(item.community) ? "Discord" : "community"}`}
                         class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-peach transition-colors hover:bg-darkPeach"
                       >
+                        {isDiscord(item.community) ? (
                         <img
                           loading="lazy"
                           decoding="async"
@@ -242,6 +135,19 @@ const list = [
                           height="20"
                           class="h-5 w-5 shrink-0 object-contain"
                         />
+                        ) : (
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#000"
+                            stroke-width="2"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="h-5 w-5 shrink-0"
+                          >
+                            <path d="M4 4h16v12H10l-5 4v-4H4z" />
+                          </svg>
+                        )}
                       </a>
                     )}
                   </div>
@@ -252,6 +158,17 @@ const list = [
         </tbody>
       </table>
     </div>
+
+    <!-- Every row is in the HTML; the script collapses the extras, so the
+         full list still shows without JavaScript. -->
+    <button
+      type="button"
+      hidden
+      data-show-projects
+      class="w-full border-t border-black/10 px-5 py-4 font-header text-base font-bold text-[#000] transition-colors hover:bg-peach"
+    >
+      Show all {devProjects.length} projects
+    </button>
 
     <div
       class="flex flex-wrap items-center justify-between gap-4 border-t-2 border-orange bg-peach px-5 py-4"
@@ -271,3 +188,23 @@ const list = [
     </div>
   </div>
 </section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-show-projects]",
+  );
+  const extras = document.querySelectorAll<HTMLElement>(
+    "[data-extra-project]",
+  );
+
+  if (button && extras.length > 0) {
+    extras.forEach((row) => (row.hidden = true));
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      extras.forEach((row) => (row.hidden = false));
+      button.hidden = true;
+      // Keep keyboard users at the first newly revealed project.
+      extras[0].querySelector("a")?.focus({ preventScroll: true });
+    });
+  }
+</script>

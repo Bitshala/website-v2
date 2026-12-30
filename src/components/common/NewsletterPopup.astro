@@ -97,6 +97,7 @@ const latest = newsletters[0];
     isSubmitting,
     isSubscribed,
   } from "../../scripts/newsletter";
+  import { BOSS_BAR_ENDS_AT } from "../../lib/bossBar";
 
   const SEEN_KEY = "bitshala-newsletter-popup-seen";
   const OPEN_DELAY_MS = 4000;
@@ -247,7 +248,10 @@ const latest = newsletters[0];
       open();
     };
 
-    if (!hasSeen() && !isSubscribed()) {
+    // The BOSS Challenge bar takes the popup's place until it ends.
+    const bossBarLive = Date.now() < BOSS_BAR_ENDS_AT;
+
+    if (!bossBarLive && !hasSeen() && !isSubscribed()) {
       window.setTimeout(tryOpen, OPEN_DELAY_MS);
     }
   }

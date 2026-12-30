@@ -1,0 +1,48 @@
+---
+// Announcement bar above the navbar. It is hidden in the HTML and switched on
+// by an inline script before first paint, so the static site can retire it on
+// time without a redeploy and nothing shifts while the page loads.
+import { BOSS_BAR_ENDS_AT, BOSS_BAR_URL } from "../../lib/bossBar";
+---
+
+<script is:inline define:vars={{ endsAt: BOSS_BAR_ENDS_AT }}>
+  if (Date.now() < endsAt) {
+    document.documentElement.classList.add("has-boss-bar");
+  }
+</script>
+
+<a
+  href={BOSS_BAR_URL}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="boss-bar fixed left-0 top-0 z-30 w-full items-center justify-center gap-2 bg-orange px-4 text-center font-header text-sm font-bold leading-tight text-[#000] hover:underline focus-visible:underline md:text-base"
+>
+  <span
+    >Apply for BOSS Challenge and build a career in Bitcoin <span
+      aria-hidden="true">→</span
+    ></span
+  >
+</a>
+
+<style is:global>
+  .boss-bar {
+    display: none;
+    height: var(--boss-bar-h);
+  }
+  /* The navbar and sticky elements offset themselves by --boss-bar-h. */
+  html.has-boss-bar {
+    --boss-bar-h: 48px;
+    scroll-padding-top: var(--boss-bar-h);
+  }
+  @media (min-width: 768px) {
+    html.has-boss-bar {
+      --boss-bar-h: 44px;
+    }
+  }
+  html.has-boss-bar .boss-bar {
+    display: flex;
+  }
+  html.has-boss-bar body {
+    padding-top: var(--boss-bar-h);
+  }
+</style>
