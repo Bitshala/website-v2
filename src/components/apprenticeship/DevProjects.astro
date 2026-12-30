@@ -1,129 +1,11 @@
 ---
-const list = [
-  {
-    logo: "/apprenticeship/bitlogo.webp",
-    github:
-      "https://github.com/Bitshala-Incubator/silent-pay",
-    discord: "https://discord.gg/yHkd8bKRDU",
-    name: "Silent-Payment Library",
-    desc: "A TypeScript wallet library implementing all the silent-payment primitives.",
-    skills: ["TypeScript"],
-  },
-  {
-    logo: "/apprenticeship/bitlogo.webp",
-    github:
-      "https://github.com/Bitshala-Incubator/silent-pay-indexer",
-    discord: "https://discord.gg/yHkd8bKRDU",
-    name: "Silent Payment Indexer",
-    desc: "A TypeScript project to build various mechanisms of fetching the SP indexes.",
-    skills: ["TypeScript"],
-  },
-  {
-    logo: "/apprenticeship/bitlogo.webp",
-    github:
-      "https://github.com/Bitshala-Incubator/rust-coinselect",
-    discord: "https://discord.gg/6AMHcGdDga",
-    name: "Coinselection",
-    desc: "A Rust library bringing Bitcoin Core's coinselection algorithms to the wallet development world. A crucial missing piece of Bitcoin wallet infrastructure.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/yinyang.webp",
-    github:
-      "https://github.com/utxo-teleport/teleport-transactions",
-    discord: "https://discord.gg/ZfVxdYRPkt",
-    name: "Coinswap",
-    desc: "Functioning, minimal-viable binaries and libraries to perform a trustless, p2p Maxwell-Belcher Coinswap Protocol.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/bitcoin_core.png",
-    github: "https://github.com/bitcoin/bitcoin",
-    discord: "https://discord.gg/bDzA7Ae32m",
-    name: "Bitcoin Core",
-    desc: "The reference implementation of the Bitcoin protocol.",
-    skills: ["C++"],
-  },
-  {
-    logo: "/apprenticeship/ldk.png",
-    github:
-      "https://github.com/lightningdevkit/rust-lightning",
-    name: "Lightning Development Kit",
-    desc: "A complete Lightning implementation packaged as an SDK.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/lnd.png",
-    github: "https://github.com/lightningnetwork/lnd",
-    name: "Lightning Network Daemon",
-    desc: "A Golang implementation and the most widely run full node on the Lightning Network.",
-    skills: ["Go"],
-  },
-  {
-    logo: "/apprenticeship/core-lightning.png",
-    github: "https://github.com/ElementsProject/lightning",
-    name: "Core Lightning",
-    desc: "A lightweight, highly customizable and standard compliant implementation of the Lightning protocol written in C.",
-    skills: ["C"],
-  },
-  {
-    logo: "/apprenticeship/eclair.png",
-    github: "https://github.com/ACINQ/eclair",
-    name: "Eclair",
-    desc: "A Scala implementation of the Lightning Network, focusing on the mobile use case.",
-    skills: ["Scala"],
-  },
-  {
-    logo: "/apprenticeship/bdk.png",
-    github: "https://github.com/bitcoindevkit/bdk",
-    name: "Bitcoin Development Kit",
-    desc: "Seamlessly build cross-platform wallets.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/secp256k1.png",
-    github: "https://github.com/bitcoin-core/secp256k1",
-    name: "Libsecp256k1",
-    desc: "Optimized C library for elliptic curve operations on secp256k1.",
-    skills: ["C"],
-  },
-  {
-    logo: "/apprenticeship/vls.png",
-    github:
-      "https://github.com/lightning-signer/validating-lightning-signer",
-    name: "Validating Lightning Signer",
-    desc: "Improve your Lightning node security by protecting your keys separately.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/btc-pay.png",
-    github: "https://github.com/btcpayserver/btcpayserver",
-    name: "BTCPay Server",
-    desc: "Free, open-source and self-hosted Bitcoin payment processor.",
-    skills: ["C#"],
-  },
-  {
-    logo: "/apprenticeship/fedimint.png",
-    github: "https://github.com/fedimint/fedimint",
-    name: "Fedimint",
-    desc: "A modular protocol to custody and transact bitcoin in a community context.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/stratum.png",
-    github: "https://github.com/stratum-mining/stratum",
-    name: "Stratum V2",
-    desc: "The next generation protocol for pooled mining.",
-    skills: ["Rust"],
-  },
-  {
-    logo: "/apprenticeship/rust-btc.png",
-    github: "https://github.com/rust-bitcoin/rust-bitcoin",
-    name: "Rust Bitcoin Library",
-    desc: "A series of projects to implement various Bitcoin protocols in Rust.",
-    skills: ["Rust"],
-  },
-];
+import { devProjects, PROJECTS_PER_PAGE } from "../../lib/devProjects";
+
+const pageCount = Math.ceil(devProjects.length / PROJECTS_PER_PAGE);
+
+const host = (url: string) =>
+  url.includes("github.com") ? "GitHub" : url.includes("gitlab.com") ? "GitLab" : "source code";
+const isDiscord = (url: string) => /discord\.(gg|com)/.test(url);
 ---
 
 <section
@@ -141,26 +23,26 @@ const list = [
     <p
       class="m-0 max-w-[65ch] text-base leading-relaxed text-black/80 lg:text-lg"
     >
-      Are you ready to build? Here are some of the projects
-      where Bitshala Fellows have contributed before and
-      where new contributors are always welcome.
+      Are you ready to build? Here are open-source projects in
+      the Bitcoin ecosystem that you could contribute to as a
+      Bitshala Fellow.
     </p>
   </div>
 
   <div
     class="overflow-hidden rounded-2xl border border-black/15 bg-white"
   >
-    <div class="overflow-x-auto">
-      <table class="w-full min-w-[720px] border-collapse text-left">
+    <div class="overflow-x-auto" data-project-table>
+      <table class="w-full min-w-[880px] table-fixed border-collapse text-left">
         <thead>
           <tr class="bg-black font-header text-xs uppercase tracking-wider text-white">
-            <th scope="col" class="px-5 py-3.5 font-semibold">
+            <th scope="col" class="w-[285px] px-5 py-3.5 font-semibold">
               Project
             </th>
             <th scope="col" class="px-5 py-3.5 font-semibold">
               Description
             </th>
-            <th scope="col" class="px-5 py-3.5 font-semibold">
+            <th scope="col" class="w-[195px] px-5 py-3.5 font-semibold">
               Language
             </th>
             <th
@@ -173,15 +55,19 @@ const list = [
         </thead>
         <tbody class="divide-y divide-black/10 text-sm md:text-[15px]">
           {
-            list.map((item) => (
-              <tr class="transition-colors hover:bg-peach/65">
+            devProjects.map((item, index) => (
+              <tr
+                class="transition-colors hover:bg-peach/65"
+                data-project-page={Math.floor(index / PROJECTS_PER_PAGE) + 1}
+              >
                 <td class="whitespace-nowrap px-5 py-3.5">
                   <a
-                    href={item.github}
+                    href={item.repo}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="flex items-center gap-3 font-header text-base font-bold text-[#000] transition-colors hover:text-orange"
                   >
+                    {item.logo ? (
                     <img
                       loading="lazy"
                       decoding="async"
@@ -191,6 +77,14 @@ const list = [
                       height="32"
                       class="h-8 w-8 shrink-0 rounded-full object-contain"
                     />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-darkPeach text-sm uppercase"
+                      >
+                        {item.name[0]}
+                      </span>
+                    )}
                     <span>{item.name}</span>
                   </a>
                 </td>
@@ -209,10 +103,10 @@ const list = [
                 <td class="w-[120px] whitespace-nowrap px-5 py-3.5">
                   <div class="flex items-center justify-end gap-2">
                     <a
-                      href={item.github}
+                      href={item.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${item.name} GitHub`}
+                      aria-label={`${item.name} on ${host(item.repo)}`}
                       class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-peach transition-colors hover:bg-darkPeach"
                     >
                       <img
@@ -225,14 +119,15 @@ const list = [
                         class="h-5 w-5 shrink-0 object-contain"
                       />
                     </a>
-                    {item.discord && (
+                    {item.community && (
                       <a
-                        href={item.discord}
+                        href={item.community}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${item.name} Discord`}
+                        aria-label={`${item.name} ${isDiscord(item.community) ? "Discord" : "community"}`}
                         class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-peach transition-colors hover:bg-darkPeach"
                       >
+                        {isDiscord(item.community) ? (
                         <img
                           loading="lazy"
                           decoding="async"
@@ -242,6 +137,19 @@ const list = [
                           height="20"
                           class="h-5 w-5 shrink-0 object-contain"
                         />
+                        ) : (
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#000"
+                            stroke-width="2"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="h-5 w-5 shrink-0"
+                          >
+                            <path d="M4 4h16v12H10l-5 4v-4H4z" />
+                          </svg>
+                        )}
                       </a>
                     )}
                   </div>
@@ -252,6 +160,39 @@ const list = [
         </tbody>
       </table>
     </div>
+
+    <!-- Every row is in the HTML and the script pages through them, so the
+         full list still shows without JavaScript. -->
+    <nav
+      hidden
+      data-project-pagination
+      aria-label="Projects pages"
+      class="border-t border-black/10 px-5 py-4 font-header text-sm font-bold text-[#000]"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="m-0" data-page-status aria-live="polite"></p>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-page-prev class="page-button">
+            Previous
+          </button>
+          {
+            Array.from({ length: pageCount }, (_, i) => (
+              <button
+                type="button"
+                data-page-number={i + 1}
+                aria-label={`Page ${i + 1}`}
+                class="page-button page-number"
+              >
+                {i + 1}
+              </button>
+            ))
+          }
+          <button type="button" data-page-next class="page-button">
+            Next
+          </button>
+        </div>
+      </div>
+    </nav>
 
     <div
       class="flex flex-wrap items-center justify-between gap-4 border-t-2 border-orange bg-peach px-5 py-4"
@@ -271,3 +212,112 @@ const list = [
     </div>
   </div>
 </section>
+
+<style>
+  .page-button {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+  }
+  .page-button:hover:not(:disabled) {
+    background: #ffdec7;
+  }
+  .page-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .page-button[aria-current="page"],
+  .page-button[aria-current="page"]:hover {
+    background: #000;
+    color: #fff;
+  }
+  /* Phones get Previous / Next and the "1–10 of 77" status only. */
+  @media (max-width: 767px) {
+    .page-number {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(
+    "[data-project-pagination]",
+  );
+  const rows = [
+    ...document.querySelectorAll<HTMLElement>("[data-project-page]"),
+  ];
+
+  if (nav && rows.length > 0) {
+    const status = nav.querySelector<HTMLElement>("[data-page-status]")!;
+    const prev = nav.querySelector<HTMLButtonElement>("[data-page-prev]")!;
+    const next = nav.querySelector<HTMLButtonElement>("[data-page-next]")!;
+    const numbers = [
+      ...nav.querySelectorAll<HTMLButtonElement>("[data-page-number]"),
+    ];
+    let current = 1;
+
+    const showRows = () => {
+      const shown: number[] = [];
+      rows.forEach((row, index) => {
+        row.hidden = Number(row.dataset.projectPage) !== current;
+        if (!row.hidden) shown.push(index + 1);
+      });
+      return shown;
+    };
+
+    const render = () => {
+      const shown = showRows();
+      status.textContent = `${shown[0]}–${shown[shown.length - 1]} of ${rows.length} projects`;
+      prev.disabled = current === 1;
+      next.disabled = current === numbers.length;
+      numbers.forEach((button, index) => {
+        if (index + 1 === current) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    };
+
+    const goTo = (page: number) => {
+      current = Math.min(Math.max(page, 1), numbers.length);
+      render();
+    };
+
+    prev.addEventListener("click", () => goTo(current - 1));
+    next.addEventListener("click", () => goTo(current + 1));
+    numbers.forEach((button, index) =>
+      button.addEventListener("click", () => goTo(index + 1)),
+    );
+
+    // Reserve the tallest page's height so the pagination, and everything
+    // below it, stays put when the page changes.
+    const wrapper = document.querySelector<HTMLElement>(
+      "[data-project-table]",
+    )!;
+    const table = wrapper.querySelector("table")!;
+    const reserveHeight = () => {
+      const page = current;
+      let tallest = 0;
+      for (current = 1; current <= numbers.length; current++) {
+        showRows();
+        tallest = Math.max(tallest, table.offsetHeight);
+      }
+      current = page;
+      showRows();
+      const scrollbar = wrapper.offsetHeight - wrapper.clientHeight;
+      wrapper.style.minHeight = `${tallest + scrollbar}px`;
+    };
+
+    render();
+    nav.hidden = false;
+    reserveHeight();
+    document.fonts.ready.then(reserveHeight);
+
+    let width = wrapper.clientWidth;
+    window.addEventListener("resize", () => {
+      if (wrapper.clientWidth === width) return;
+      width = wrapper.clientWidth;
+      reserveHeight();
+    });
+  }
+</script>

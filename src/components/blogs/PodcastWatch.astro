@@ -134,10 +134,10 @@ const pill =
     /* On mobile this wrapper dissolves so the player can stick on its own. */
   }
   <div
-    class="contents md:sticky md:top-28 md:order-2 md:block md:self-start"
+    class="contents md:sticky md:top-[calc(7rem+var(--boss-bar-h,0px))] md:order-2 md:block md:self-start"
   >
     <div
-      class="pw-sticky sticky top-[56px] z-20 order-1 -mx-4 bg-white px-4 pb-3 pt-2 md:static md:mx-0 md:bg-[transparent] md:p-0"
+      class="pw-sticky sticky top-[calc(56px+var(--boss-bar-h,0px))] z-20 order-1 -mx-4 bg-white px-4 pb-3 pt-2 md:static md:mx-0 md:bg-[transparent] md:p-0"
     >
       <div
         id="pw-shell"
@@ -594,7 +594,7 @@ const pill =
   </div>
 
   <aside
-    class="order-3 flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-peach md:sticky md:top-28 md:order-1 md:max-h-[calc(100vh-8rem)] md:self-start"
+    class="order-3 flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-peach md:sticky md:top-[calc(7rem+var(--boss-bar-h,0px))] md:order-1 md:max-h-[calc(100vh-8rem)] md:self-start"
     aria-labelledby="pw-list-heading"
   >
     <div class="border-b border-black/10 p-4">
